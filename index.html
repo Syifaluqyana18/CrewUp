@@ -79,6 +79,10 @@ body.inpane #intro,body.pres #intro{display:none!important}
 .cdoc .cd-sigs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}.cdoc .cd-sigs small{display:block;color:#3d4842;font-size:12px}
 .cdoc .cd-br{display:flex;align-items:center;gap:6px;margin:6px 0}.cdoc .cd-br span{font-size:34px;color:#2d3732;line-height:1}.cdoc .cd-br i{flex:1;border-bottom:1px solid #8a948f;font-style:normal;font-weight:700;font-size:17px;color:#0f3d2e;padding:6px 4px}.cdoc .cd-br em{color:#b5b5b0;font-weight:400;font-size:12px}
 @media(max-width:600px){.cdoc .cd-kv{grid-template-columns:1fr;gap:0}.cdoc .cd-sigs{grid-template-columns:1fr}}
+.pfc>div::after{content:attr(data-c);position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;pointer-events:none}
+.pfc img,.wmk img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+.wmk .rpick{position:relative;overflow:hidden}
+.wmk .rpick::after{content:'© PREVIEW';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;letter-spacing:.05em;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none;white-space:nowrap;background:repeating-linear-gradient(-30deg,transparent 0 22px,rgba(255,255,255,.18) 22px 24px)}
 </style>
 </head>
 <body>
@@ -137,7 +141,7 @@ footer a{color:#fff}
 <footer class="band">
   <div class="wrap">
     <div><div class="row"><span class="cu">CU</span><span class="wm" style="color:#fff">CREWUP</span></div><p style="margin:8px 0 0">Find. Match. Collaborate. Managed creative crews with escrow-protected payments.</p></div>
-    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 21:30</div>
+    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 22:00</div>
     
     <div class="small" style="color:#9fbfb0;max-width:520px">Test version for the GMBA final project. Accounts, projects and payments are simulated and saved only in this browser. Talent profiles and ratings are sample data; photos are free stock images from Pexels, not the real creatives. Please don’t enter real personal or bank details.</div>
   </div>
@@ -515,7 +519,7 @@ function head(v){
  const u=me(),fc=favs().length,cc=DB.crew.length;
  const L=PANE==='talent'?[['projects','My projects',myTurns()],['earnings','Earnings'],['profile','My profile'],['guide','How it works']]:[['explore','Explore talent'],['guide','How it works'],['crew','Squad builder',cc],['saved','Saved',fc],['projects','My projects',myTurns()]];
  $('#nav').innerHTML=L.map(([h,l,n])=>`<a href="#${h}" class="${v===h?'on':''}">${l}${n?`<b>${n}</b>`:''}</a>`).join('');
- $('#acc').innerHTML=`<button class="b gh sm" data-act="lang" aria-label="Language">${LANG==='zh'?'EN':'中文'}</button>`+(u?`${PANE==='talent'?'':'<a class="b sm pb" href="#crew">Post a brief</a>'}<details class="accm"><summary class="mea" aria-label="Account menu">${avU(u,38)}<span class="nm" style="font-size:15px">${esc(u.name.split(' ')[0])}</span><span aria-hidden="true" style="font-size:12px">▾</span></summary><div class="menu"><div class="small" style="padding:8px 12px 4px">${esc(u.name)}</div><a href="#profile">My profile</a><a href="#projects">My projects</a><a href="#contracts">My contracts</a>${u.talentId?'<a href="#earnings">Earnings & withdraw</a>':''}<button data-act="login" data-tab="in">Switch account</button><button data-act="login" data-tab="new">Sign up a new account</button><button data-act="logout">Log out</button></div></details>`
+ $('#acc').innerHTML=`<button class="b gh sm" data-act="theme" aria-label="Theme" title="${themeTitle()}">${themeLabel()}</button><button class="b gh sm" data-act="lang" aria-label="Language">${LANG==='zh'?'EN':'中文'}</button>`+(u?`${PANE==='talent'?'':'<a class="b sm pb" href="#crew">Post a brief</a>'}<details class="accm"><summary class="mea" aria-label="Account menu">${avU(u,38)}<span class="nm" style="font-size:15px">${esc(u.name.split(' ')[0])}</span><span aria-hidden="true" style="font-size:12px">▾</span></summary><div class="menu"><div class="small" style="padding:8px 12px 4px">${esc(u.name)}</div><a href="#profile">My profile</a><a href="#projects">My projects</a><a href="#contracts">My contracts</a>${u.talentId?'<a href="#earnings">Earnings & withdraw</a>':''}<button data-act="login" data-tab="in">Switch account</button><button data-act="login" data-tab="new">Sign up a new account</button><button data-act="logout">Log out</button></div></details>`
   :`<button class="b gh sm" data-act="login" data-tab="in">Log in</button><button class="b sm" data-act="login" data-tab="new">Sign up</button>`);
 }
 
@@ -585,7 +589,7 @@ function vTalent(id){
   <div class="row" style="margin-top:12px">${t.tags.map(x=>`<span class="pill sun">${esc(x)}</span>`).join('')}</div>
   <p style="font-size:17px;max-width:62ch">${esc(t.bio)}</p>
   <h3 style="font-size:30px;margin:24px 0 12px">Portfolio</h3>
-  <div class="gal">${(t.pf||[]).map(p=>`<div>${pfItem(p)}</div>`).join('')||'<p class="m">No portfolio yet.</p>'}</div>
+  <div class="gal pfc">${(t.pf||[]).map(p=>`<div data-c="© ${esc(t.n)}">${pfItem(p)}</div>`).join('')||'<p class="m">No portfolio yet.</p>'}</div><p class="small">© ${L(`All portfolio images belong to ${esc(t.n)}. Don’t download or reuse them without permission.`,`所有作品集圖片版權屬於 ${esc(t.n)}，未經許可請勿下載或使用。`)}</p>
   ${t.sample?'<p class="small">Sample profile: photos are free stock images from Pexels and do not show this person’s real work. Real profiles show the creative’s own work only.</p>':''}
   <h3 style="font-size:30px;margin:28px 0 8px">Reviews</h3>
   ${t.reviews.length?t.reviews.map(r=>`<div class="li" style="display:block"><div class="row"><b style="font-weight:500">${esc(r.by)}</b><span class="star">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span><span class="sp"></span><span class="small">${esc(r.date)}</span></div>${r.text?`<p style="margin:6px 0 0">${esc(r.text)}</p>`:''}<span class="small">Verified CREWUP project</span></div>`).join(''):`<p class="m">${t.sample?'The rating shown is sample data. Reviews written in this test version will appear here.':'No reviews yet. Reviews appear after completed CREWUP projects.'}</p>`}
@@ -852,7 +856,7 @@ function revForm(p,left){const paidN=(p.xrev||[]).length,paid=left<=0;
  const total=p.team.reduce((a,t)=>a+tPrice(t,cnt[t]||0),0),any=Object.keys(S).length>0;
  const blocks=p.team.map(tid=>{const fs=curFiles(p,tid),u=unit(tid);if(!fs.length)return '';const n=cnt[tid]||0;
   return `<div class="rsec"><div class="row"><b>${esc(T(tid).n)}</b><span class="small">${CATS[T(tid).cat]}</span><span class="sp"></span>${n?`<span class="pill">${L(`${n} selected`,`已選 ${n}`)}${paid?' · '+nt(tPrice(tid,n)):''}</span>`:''}</div>
-   <div class="rgrid">${fs.map((f,i)=>{const k=tid+':'+i,on=k in S;return `<button class="rpick" data-act="rsel" data-p="${p.id}" data-k="${k}" aria-pressed="${on}" aria-label="${u} ${i+1}">${pfItem(f)}<span class="rn">${on?'✓ ':''}${u} ${i+1}</span></button>`}).join('')}</div>
+   <div class="rgrid wmk" data-c="© ${esc(T(tid).n)} · CREWUP PREVIEW">${fs.map((f,i)=>{const k=tid+':'+i,on=k in S;return `<button class="rpick" data-act="rsel" data-p="${p.id}" data-k="${k}" aria-pressed="${on}" aria-label="${u} ${i+1}">${pfItem(f)}<span class="rn">${on?'✓ ':''}${u} ${i+1}</span></button>`}).join('')}</div>
    ${fs.map((f,i)=>{const k=tid+':'+i;return k in S?`<label class="l" for="rn-${tid}-${i}">${u} ${i+1}: ${L('what should change?','要修改什麼？')}</label><input class="in" id="rn-${tid}-${i}" data-rk="${k}" data-p="${p.id}" value="${esc(S[k])}" placeholder="${T(tid).cat==='video'?L('e.g. 0:12–0:18 change the music, shorten the intro','例如：0:12–0:18 換音樂、縮短開頭'):T(tid).cat==='design'?L('e.g. logo in dark green, bigger headline','例如：標誌改深綠色、標題放大'):L('e.g. brighter, crop closer, remove the shadow','例如：更亮、裁切更近、去除陰影')}">`:''}).join('')}
    ${paid&&T(tid).cat==='photo'?`<p class="small">${L('NT$500 covers up to 5 photos, then NT$100 per extra photo.','NT$500 含最多 5 張照片，之後每張加 NT$100。')}</p>`:paid?`<p class="small">${L(`NT$500 per ${u.toLowerCase()}: small changes like cut, text, music or colour.`,`每個${u} NT$500：小幅修改，如剪接、文字、音樂或顏色。`)}</p>`:''}</div>`}).join('');
  return `<div class="${paid?'va':''}" style="margin-top:16px">${paid?`<b>${L('Add an extra revision','加購修改')}</b>`:`<b>${L(`Request revision ${p.revs.length+1} of ${revCap(p)}`,`提出第 ${p.revs.length+1}/${revCap(p)} 次修改`)}</b> <span class="pill">${L('Free','免費')}</span>`}
@@ -1001,7 +1005,7 @@ function setupGate(){return `<section class="band"><div class="wrap"><div class=
 function GUIDE(){return {
  client:[[L('Find','搜尋'),L('Search photographers, video editors and designers by city, style and rating.','依城市、風格與評分搜尋攝影師、剪輯師與設計師。')],[L('Send one brief','送出一份需求'),L('Pick one creative or a crew, describe the job and add reference photos.','選擇一位創作者或整組團隊，描述工作並附上參考照片。')],[L('Talent confirms','創作者確認'),L('Your coordinator checks the date and scope; the creative accepts.','專屬協調員確認日期與範圍，創作者接案。')],[L('Sign & pay into escrow','簽約並付款至託管'),L('Sign the collaboration contract. CREWUP holds your payment safely.','簽署合作合約，款項由 CREWUP 安全託管。')],[L('Review the work','審核作品'),L('Approve, or ask for one of your 2 free revisions.','確認作品，或使用 2 次免費修改。')],[L('Approve & rate','確認並評分'),L('CREWUP releases the payment to the creative. Then you leave a review.','CREWUP 將款項撥給創作者，接著你留下評價。')]],
  talent:[[L('Create your profile','建立你的檔案'),L('Name, skills, rate, location, experience, bio and 3+ portfolio images.','名稱、技能、費用、地點、經驗、自我介紹與 3 張以上作品。')],[L('Add a payout account','新增收款帳戶'),L('Saved once in your profile, used for every project.','只需在檔案中設定一次，每個專案都會使用。')],[L('Get an inquiry','收到詢問'),L('Read the brief and reference photos, then confirm the collaboration.','閱讀需求與參考照片，然後確認合作。')],[L('Sign the contract','簽署合約'),L('The client pays into escrow, so the money is secured before you start.','客戶先付款至託管，開工前款項已有保障。')],[L('Deliver & revise','交件與修改'),L('Upload your work; up to 2 free revision rounds.','上傳作品；最多 2 次免費修改。')],[L('Get paid','收款'),L('When the client approves, you receive 90% of the rate.','客戶確認後，你會收到費用的 90%。')]],
- rules:[[L('📄 Collaboration contract','📄 合作合約'),L('Each side signs its own agreement with CREWUP (scope, deadline, deliverables, usage rights) and can download it as a PDF. Only CREWUP keeps both signatures.','雙方各自與 CREWUP 簽署合約（範圍、期限、交付內容、使用權），並可下載 PDF；只有 CREWUP 保存雙方簽名。')],[L('🔒 Escrow payment','🔒 託管付款'),L('The client pays CREWUP first. The money is released only after the client approves the final work.','客戶先付款給 CREWUP，客戶確認最終作品後才撥款。')],[L('↻ 2 free revisions','↻ 2 次免費修改'),L('Two revision rounds are included. Extra rounds are paid per photo or file.','包含兩次修改，額外修改依照片或檔案計費。')],[L('✕ Cancellation','✕ 取消規則'),L('Free within 24 h of booking. After that, 25% (2+ days before) or 50% (less than 2 days) goes to the creative.','預約後 24 小時內免費取消；之後，開工前 2 天以上取消需付 25%，不足 2 天需付 50% 給創作者。')],[L('💰 10% platform fee','💰 10% 平台費'),L('Free to join. CREWUP keeps 10% of each project; the creative receives 90%.','免費加入。CREWUP 每個專案收取 10%，創作者獲得 90%。')],[L('🛡 Stay on CREWUP','🛡 在 CREWUP 內合作'),L('Chat and pay only on CREWUP, so the contract and escrow protect both sides.','只在 CREWUP 內溝通與付款，合約與託管才能保障雙方。')]]}}
+ rules:[[L('📄 Collaboration contract','📄 合作合約'),L('Each side signs its own agreement with CREWUP (scope, deadline, deliverables, usage rights) and can download it as a PDF. Only CREWUP keeps both signatures.','雙方各自與 CREWUP 簽署合約（範圍、期限、交付內容、使用權），並可下載 PDF；只有 CREWUP 保存雙方簽名。')],[L('🔒 Escrow payment','🔒 託管付款'),L('The client pays CREWUP first. The money is released only after the client approves the final work.','客戶先付款給 CREWUP，客戶確認最終作品後才撥款。')],[L('↻ 2 free revisions','↻ 2 次免費修改'),L('Two revision rounds are included. Extra rounds are paid per photo or file.','包含兩次修改，額外修改依照片或檔案計費。')],[L('✕ Cancellation','✕ 取消規則'),L('Free within 24 h of booking. After that, 25% (2+ days before) or 50% (less than 2 days) goes to the creative.','預約後 24 小時內免費取消；之後，開工前 2 天以上取消需付 25%，不足 2 天需付 50% 給創作者。')],[L('💰 10% platform fee','💰 10% 平台費'),L('Free to join. CREWUP keeps 10% of each project; the creative receives 90%.','免費加入。CREWUP 每個專案收取 10%，創作者獲得 90%。')],[L('© Photo copyright','© 照片著作權'),L('Portfolio and delivered photos belong to the creative. Previews are watermarked until the client approves; after full payment the client gets usage rights. No reuse without permission.','作品集與交付照片版權屬於創作者。客戶確認前的預覽會加上浮水印；付清款項後客戶取得使用權。未經許可不得再利用。')],[L('🛡 Stay on CREWUP','🛡 在 CREWUP 內合作'),L('Chat and pay only on CREWUP, so the contract and escrow protect both sides.','只在 CREWUP 內溝通與付款，合約與託管才能保障雙方。')]]}}
 function understood(){try{return localStorage.getItem('crewup-understood')==='1'}catch(e){return !!UI.und}}
 function setUnderstood(){UI.und=true;try{localStorage.setItem('crewup-understood','1')}catch(e){}}
 function stepsHTML(list){return `<div class="gsteps">${list.map(([t,d],i)=>`<div class="gstep"><div class="n">${i+1}</div><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>`}
@@ -1153,7 +1157,7 @@ async function sendReview(btn){readRV();const F=UI.rv;
 function vProfile(){
  const u=me();if(!u)return needLogin('Log in or create an account to see your profile.');
  const t=u.talentId?T(u.talentId):null;
- const F=UI.tf||(UI.tf=t?{cat:t.cat,city:t.city,dist:t.dist,p:t.p,u:t.u,tags:t.tags.join(', '),bio:t.bio,pf:[...(t.pf||[])],n:t.n,exp:t.exp||'',link:t.link||''}:{cat:'photo',city:'',dist:'',p:'',u:'project',tags:'',bio:'',pf:[],n:u.name,exp:'',link:''});
+ const F=UI.tf||(UI.tf=t?{cat:t.cat,city:t.city,dist:t.dist,p:t.p,u:t.u,tags:t.tags.join(', '),bio:t.bio,pf:[...(t.pf||[])],n:t.n,exp:t.exp||'',link:t.link||'',own:t.own!==false}:{cat:'photo',city:'',dist:'',p:'',u:'project',tags:'',bio:'',pf:[],n:u.name,exp:'',link:'',own:false});
  const setup=!t&&u.wantTalent,req='<span class="req">*</span>';
  return `<section class="band"><div class="wrap"><div class="sh"><div class="row">${avU(u,64)}<div><h2>${esc(u.name)}</h2><p class="m">${t?'Client & creative':'Client'} account · ${esc(u.email||'no email')}</p></div></div></div>
  <div class="prof"><div>
@@ -1173,6 +1177,7 @@ function vProfile(){
    <label class="b gh sm fileb" style="margin-top:10px">⬆ Add portfolio images<input type="file" id="pfup" accept="image/*" multiple></label>
    <p class="small">Only upload your own work. Images are resized and kept in this browser.</p>
    ${t?`<label class="l row" style="gap:10px"><input type="checkbox" id="tf-av" ${t.avail?'checked':''} style="width:22px;height:22px;accent-color:var(--pri)"> Available for new projects</label>`:''}
+   <label class="gok" style="margin-top:14px"><input type="checkbox" id="tf-own" ${F.own?'checked':''}><span><b>${L('© These images are my own work','© 這些作品是我本人創作')}</b> <span class="req">*</span><br><span class="small">${L('I hold the copyright to every portfolio image and every file I deliver. I won’t upload other people’s photos, and clients get usage rights only after full payment.','我擁有所有作品集圖片與交付檔案的著作權，不會上傳他人的照片；客戶需付清款項後才取得使用權。')}</span></span></label>
    <button class="b" data-act="savetalent" style="margin-top:16px">${t?'Save talent profile':setup?L('Create my talent profile & continue →','建立創作者檔案並繼續 →'):'Create my talent profile'}</button></div>
  </div>
  <aside><div class="card"><h3 style="font-size:26px">Account</h3><label class="l" for="ac-n">Name</label><input class="in" id="ac-n" value="${esc(u.name)}"><label class="l" for="ac-e">Email (optional)</label><input class="in" id="ac-e" type="email" value="${esc(u.email||'')}"><button class="b gh sm" data-act="saveacc" style="margin-top:12px">Save</button></div>
@@ -1334,11 +1339,19 @@ function render(keep){
 }
 addEventListener('hashchange',()=>{if(!PANE&&LH.hash==='#present')return location.reload();const h=LH.hash||'#home';if(UI.stack.at(-2)===h)UI.stack.pop();else if(UI.stack.at(-1)!==h)UI.stack.push(h);if(!PRES)render()});
 
+/* ---------- theme (light / dark / follow phone) ---------- */
+function getTheme(){try{return localStorage.getItem('crewup-theme')||'auto'}catch(e){return 'auto'}}
+function applyTheme(){const t=getTheme();if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t}
+function themeTitle(){return LANG==='zh'?'切換淺色／深色模式':'Switch light / dark mode'}
+function themeLabel(){const t=getTheme();return t==='light'?'☀️ '+L('Light','淺色'):t==='dark'?'🌙 '+L('Dark','深色'):'🌓 '+L('Auto','自動')}
+applyTheme();
 /* ---------- events ---------- */
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.pfc,.wmk'))e.preventDefault()});
 document.addEventListener('change',e=>{if(e.target.name==='rv-rate'){readRV();render(true)}});
 document.documentElement.lang=LANG==='zh'?'zh-Hant-TW':'en';
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,pid=b.dataset.p,p=pid&&P(pid);
+ if(a==='theme'){const n={auto:'light',light:'dark',dark:'auto'}[getTheme()];try{localStorage.setItem('crewup-theme',n)}catch(x){}applyTheme();render(true);toast(n==='auto'?L('Theme follows your phone setting','主題跟隨手機設定'):n==='light'?L('Light mode on','已開啟淺色模式'):L('Dark mode on','已開啟深色模式'));return}
  if(a==='lang'){LANG=LANG==='zh'?'en':'zh';try{localStorage.setItem('crewup-lang',LANG)}catch(x){}save();location.reload();return}
  else if(a==='login'){UI.loginTab=b.dataset.tab||'new';modal(true)}
  else if(a==='close')modal(false);
@@ -1533,15 +1546,16 @@ function saveTalent(){
  if(!F.exp)E.push(['tf-x',L('Experience','經驗')]);
  if(!tags.length)E.push(['tf-tags',L('At least one skill or style','至少一項技能或風格')]);
  if(!F.bio.trim())E.push(['tf-bio',L('A short bio','簡短自我介紹')]);
+ if(!F.own)E.push(['tf-own',L('Confirm the © copyright of your images','確認作品的 © 著作權')]);
  if(F.pf.length<MINPF)E.push(['pfup',L(`Portfolio: at least ${MINPF} images (${F.pf.length} added)`,`作品集：至少 ${MINPF} 張（已加入 ${F.pf.length} 張）`)]);
  if(E.length){UI.tfErr=E.map(x=>x[1]);render(true);toast(L('Please complete the fields marked *','請完成標示 * 的欄位'));setTimeout(()=>{const el=document.getElementById(E[0][0]);document.querySelector('.tferr')?.scrollIntoView({behavior:'smooth',block:'center'});el&&el.id!=='pfup'&&el.focus({preventScroll:true})},60);return}
  UI.tfErr=null;if(!u.talentId&&F.n.trim())u.name=F.n.trim();
  let t=u.talentId&&T(u.talentId);
  if(!t){t={id:uid('t'),n:u.name,col:['#0f8a5f','#c2532b','#7a4fa0','#2b6cb0','#d14b78','#0e7c86'][DB.talents.length%6],sum:0,cnt:0,reviews:[],ontime:100,avail:true,owner:u.id};DB.talents.push(t);u.talentId=t.id}
- Object.assign(t,{n:u.name,cat:F.cat,city:F.city,dist:F.dist,p:+F.p,u:'project',tags,bio:F.bio.trim(),pf:F.pf,exp:F.exp,link:(F.link||'').trim()});u.wantTalent=false;
+ Object.assign(t,{n:u.name,cat:F.cat,city:F.city,dist:F.dist,p:+F.p,u:'project',tags,bio:F.bio.trim(),pf:F.pf,exp:F.exp,link:(F.link||'').trim(),own:true});u.wantTalent=false;
  const av=$('#tf-av');if(av)t.avail=av.checked;
  const isNew=!t.created;t.created=t.created||Date.now();if(PANE==='talent')DB.presT=t.id;save();UI.tf=null;render(true);if(isNew)setTimeout(()=>$('#journey')?.scrollIntoView({behavior:'smooth',block:'start'}),60);toast(isNew?'Talent profile created. Next: add a bank account for payouts':'Talent profile saved. You now appear in Explore')}
-function readTF(){const F=UI.tf;if(!F)return;const g=i=>document.getElementById(i);if(g('tf-cat'))Object.assign(F,{cat:g('tf-cat').value,p:g('tf-p').value,u:g('tf-u').value,city:g('tf-city').value,dist:g('tf-dist').value,tags:g('tf-tags').value,bio:g('tf-bio').value,exp:g('tf-x')?.value||F.exp,link:g('tf-l')?.value??F.link});if(g('tf-n'))F.n=g('tf-n').value}
+function readTF(){const F=UI.tf;if(!F)return;const g=i=>document.getElementById(i);if(g('tf-cat'))Object.assign(F,{cat:g('tf-cat').value,p:g('tf-p').value,u:g('tf-u').value,city:g('tf-city').value,dist:g('tf-dist').value,tags:g('tf-tags').value,bio:g('tf-bio').value,exp:g('tf-x')?.value||F.exp,link:g('tf-l')?.value??F.link,own:g('tf-own')?g('tf-own').checked:F.own});if(g('tf-n'))F.n=g('tf-n').value}
 
 document.addEventListener('input',e=>{
  const t=e.target,id=t.id;

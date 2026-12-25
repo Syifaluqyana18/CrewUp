@@ -68,6 +68,17 @@ body:has(.cbar) .fbk{bottom:96px}
 #intro .md{width:min(720px,100%)}
 .idots{display:flex;gap:6px;justify-content:center;margin-top:14px}.idots span{width:8px;height:8px;border-radius:50%;background:#D9D2C5}.idots span.on{background:#13A06B;width:22px;border-radius:4px}
 body.inpane #intro,body.pres #intro{display:none!important}
+.cdocw{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:light-dark(#efeae0,#0b100d);padding:12px;margin-top:6px}
+.cdoc{background:#fff;color:#17140f;border-radius:8px;padding:22px 24px;font-size:14px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.12);color-scheme:light}
+.cdoc .cd-bar{background:#12a06b;color:#fff;border-radius:6px;padding:12px 16px;display:flex;flex-direction:column}.cdoc .cd-bar b{font-size:19px}.cdoc .cd-bar span{font-size:12px;opacity:.9}
+.cdoc .cd-stamp{margin-top:10px;background:#fff2e6;color:#a8461a;font-weight:700;font-size:13px;padding:7px 12px;border-radius:6px}.cdoc .cd-stamp.ok{background:#e8f7ef;color:#0b7a4c}
+.cdoc h5{font-size:15px;color:#0f3d2e;margin:16px 0 6px;padding-bottom:4px;border-bottom:1px solid #cfe3d8}
+.cdoc .cd-kv{display:grid;grid-template-columns:150px 1fr;gap:10px;margin:4px 0}.cdoc .cd-kv b{font-size:13px}
+.cdoc .cd-li{position:relative;padding-left:16px;margin:4px 0}.cdoc .cd-li:before{content:'-';position:absolute;left:2px;color:#12a06b;font-weight:700}
+.cdoc p{margin:6px 0}.cdoc .cd-small{font-size:12px;color:#5f6b65}
+.cdoc .cd-sigs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}.cdoc .cd-sigs small{display:block;color:#3d4842;font-size:12px}
+.cdoc .cd-br{display:flex;align-items:center;gap:6px;margin:6px 0}.cdoc .cd-br span{font-size:34px;color:#2d3732;line-height:1}.cdoc .cd-br i{flex:1;border-bottom:1px solid #8a948f;font-style:normal;font-weight:700;font-size:17px;color:#0f3d2e;padding:6px 4px}.cdoc .cd-br em{color:#b5b5b0;font-weight:400;font-size:12px}
+@media(max-width:600px){.cdoc .cd-kv{grid-template-columns:1fr;gap:0}.cdoc .cd-sigs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -126,7 +137,7 @@ footer a{color:#fff}
 <footer class="band">
   <div class="wrap">
     <div><div class="row"><span class="cu">CU</span><span class="wm" style="color:#fff">CREWUP</span></div><p style="margin:8px 0 0">Find. Match. Collaborate. Managed creative crews with escrow-protected payments.</p></div>
-    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 21:00</div>
+    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 21:30</div>
     
     <div class="small" style="color:#9fbfb0;max-width:520px">Test version for the GMBA final project. Accounts, projects and payments are simulated and saved only in this browser. Talent profiles and ratings are sample data; photos are free stock images from Pexels, not the real creatives. Please don’t enter real personal or bank details.</div>
   </div>
@@ -504,7 +515,7 @@ function head(v){
  const u=me(),fc=favs().length,cc=DB.crew.length;
  const L=PANE==='talent'?[['projects','My projects',myTurns()],['earnings','Earnings'],['profile','My profile'],['guide','How it works']]:[['explore','Explore talent'],['guide','How it works'],['crew','Squad builder',cc],['saved','Saved',fc],['projects','My projects',myTurns()]];
  $('#nav').innerHTML=L.map(([h,l,n])=>`<a href="#${h}" class="${v===h?'on':''}">${l}${n?`<b>${n}</b>`:''}</a>`).join('');
- $('#acc').innerHTML=`<button class="b gh sm" data-act="lang" aria-label="Language">${LANG==='zh'?'EN':'中文'}</button>`+(u?`${PANE==='talent'?'':'<a class="b sm pb" href="#crew">Post a brief</a>'}<details class="accm"><summary class="mea" aria-label="Account menu">${avU(u,38)}<span class="nm" style="font-size:15px">${esc(u.name.split(' ')[0])}</span><span aria-hidden="true" style="font-size:12px">▾</span></summary><div class="menu"><div class="small" style="padding:8px 12px 4px">${esc(u.name)}</div><a href="#profile">My profile</a><a href="#projects">My projects</a>${u.talentId?'<a href="#earnings">Earnings & withdraw</a>':''}<button data-act="login" data-tab="in">Switch account</button><button data-act="login" data-tab="new">Sign up a new account</button><button data-act="logout">Log out</button></div></details>`
+ $('#acc').innerHTML=`<button class="b gh sm" data-act="lang" aria-label="Language">${LANG==='zh'?'EN':'中文'}</button>`+(u?`${PANE==='talent'?'':'<a class="b sm pb" href="#crew">Post a brief</a>'}<details class="accm"><summary class="mea" aria-label="Account menu">${avU(u,38)}<span class="nm" style="font-size:15px">${esc(u.name.split(' ')[0])}</span><span aria-hidden="true" style="font-size:12px">▾</span></summary><div class="menu"><div class="small" style="padding:8px 12px 4px">${esc(u.name)}</div><a href="#profile">My profile</a><a href="#projects">My projects</a><a href="#contracts">My contracts</a>${u.talentId?'<a href="#earnings">Earnings & withdraw</a>':''}<button data-act="login" data-tab="in">Switch account</button><button data-act="login" data-tab="new">Sign up a new account</button><button data-act="logout">Log out</button></div></details>`
   :`<button class="b gh sm" data-act="login" data-tab="in">Log in</button><button class="b sm" data-act="login" data-tab="new">Sign up</button>`);
 }
 
@@ -740,7 +751,7 @@ function contract(p,r,tid){
  const parties=`<div class="cp"><span class="${cs?'ok':''}">${cs?'✓':'○'} ${L('Client signed with CREWUP','客戶已與 CREWUP 簽約')}</span>${p.team.map(t=>`<span class="${ts[t]?'ok':''}">${ts[t]?'✓':'○'} ${esc(T(t)?.n||'Creative')} ${L('signed with CREWUP','已與 CREWUP 簽約')}</span>`).join('')}</div>`;
  return `<div class="card pn agr"><h3>Project contract ${mine?'<span class="pill">✓ You signed</span>':`<span class="pill co">${r==='client'?'Sign before payment':'Sign before you start'}</span>`}</h3>
  <p class="m">${L(`You sign your own agreement with CREWUP. The ${r==='client'?'creative':'client'} signs a separate one, and only CREWUP keeps both signatures, so no one can misuse yours.`,`你與 CREWUP 簽署自己的合約，${r==='client'?'創作者':'客戶'}另外簽署一份；只有 CREWUP 保存雙方簽名，你的簽名不會被濫用。`)}</p>${parties}
- ${mine?`<details><summary>Your terms (signed ${clock(mine.t)})</summary>${list(r)}</details>`:`<b style="display:block;margin-top:12px">Your terms as ${r==='client'?'the client':'the creative'}</b>${list(r)}`}
+ ${mine?`<p style="margin:12px 0 6px"><b>${L('Your signed agreement with CREWUP','你與 CREWUP 的已簽署合約')}</b> <span class="small">(${L('signed','簽署於')} ${clock(mine.t)})</span></p><div class="cdocw">${docHTML(contractBlocks(p,r==='client'?'client':'talent',tid,false))}</div><a class="small" href="#contracts" style="display:inline-block;margin-top:6px">${L('See all my contracts →','查看我所有的合約 →')}</a>`:`<b style="display:block;margin-top:12px">Your terms as ${r==='client'?'the client':'the creative'}</b>${list(r)}`}
  <details><summary>${r==='client'?'What the creative agrees to':'What the client agrees to'}</summary>${list(other)}</details>
  <p class="small" style="margin-top:8px">Disputes are handled by your CREWUP coordinator, and the payment stays in escrow until they are resolved. Sample contract for testing; a real one should be checked by a lawyer.</p>
  <button class="b gh sm" data-act="cpdf" data-p="${p.id}" style="margin-top:10px">⬇ ${mine?L('Download my signed agreement (PDF)','下載我的已簽署合約（PDF）'):L('Preview my agreement (PDF)','預覽我的合約（PDF）')}</button>
@@ -1082,6 +1093,25 @@ function downloadContract(p,role,tid,sample){
  if(sample){return saveBlob(makePDF(contractBlocks(samplePrj(),role,null,true)),`CREWUP-sample-${role==='client'?'client':'creative'}-agreement.pdf`)}
  saveBlob(makePDF(contractBlocks(p,role,tid,false)),`CREWUP-${role==='client'?'client':'creative'}-agreement-${p.num}.pdf`)}
 function saveBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast(L('Contract PDF downloaded','合約 PDF 已下載'))}
+
+function docHTML(blocks){const e=x=>esc(String(x||''));return `<div class="cdoc">${blocks.map(b=>{
+ if(b.t==='bar')return `<div class="cd-bar"><b>${e(b.text)}</b><span>${e(b.sub)}</span></div>`;
+ if(b.t==='stamp')return `<div class="cd-stamp ${b.ok?'ok':''}">${e(b.text)}</div>`;
+ if(b.t==='h')return `<h5>${e(b.text)}</h5>`;
+ if(b.t==='kv')return `<div class="cd-kv"><b>${e(b.k)}</b><span>${e(b.v)}</span></div>`;
+ if(b.t==='li')return `<div class="cd-li">${e(b.text)}</div>`;
+ if(b.t==='p')return `<p class="${b.size&&b.size<10?'cd-small':''}">${e(b.text)}</p>`;
+ if(b.t==='sigs')return `<div class="cd-sigs">${b.list.map(g=>`<div><small>${e(g.role)}</small><div class="cd-br"><span>(</span><i>${g.name?e(g.name):'<em>signature</em>'}</i><span>)</span></div><small>Name: ${g.name?e(g.name):'....................'}</small><small>Date: ${g.when?e(g.when):'....................'}</small></div>`).join('')}</div>`;
+ return ''}).join('')}</div>`}
+function myContracts(){const u=me();if(!u)return [];const out=[];DB.projects.forEach(p=>{if(p.client===u.id&&p.sign)out.push({p,role:'client',tid:null,t:p.sign.t});if(u.talentId&&(p.tsign||{})[u.talentId]&&p.team.includes(u.talentId))out.push({p,role:'talent',tid:u.talentId,t:p.tsign[u.talentId].t})});return out.sort((a,b)=>b.t-a.t)}
+function vContracts(){const u=me();if(!u)return needLogin(L('Log in to see your contracts.','登入以查看你的合約。'));const list=myContracts();
+ return `<section class="band"><div class="wrap" style="max-width:900px"><span class="pill">${L('My contracts','我的合約')}</span><h2 style="margin-top:10px">${L('Your signed agreements','你已簽署的合約')}</h2>
+ <p class="m">${L('Every agreement you signed with CREWUP. Only you and CREWUP can see your signature.','你與 CREWUP 簽署的所有合約。只有你和 CREWUP 能看到你的簽名。')}</p>
+ ${list.length?list.map(({p,role,tid},i)=>`<details class="card pn" style="margin-top:14px" ${i===0?'open':''}><summary style="cursor:pointer"><b>${role==='client'?L('Client Service Agreement','客戶服務合約'):L('Creative Service Agreement','創作者服務合約')}</b> · ${esc(tz(p.type))} · #${p.num} <span class="pill" style="margin-left:6px">✓ ${L('Signed','已簽署')}</span></summary>
+  <div class="cdocw">${docHTML(contractBlocks(p,role,tid,false))}</div>
+  <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="b sm" data-act="cpdf2" data-p="${p.id}" data-v="${role}">⬇ ${L('Download PDF','下載 PDF')}</button><a class="b gh sm" href="#project-${p.id}">${L('Open project','開啟專案')}</a></div></details>`).join('')
+ :`<div class="card empty" style="margin-top:16px"><h3>${L('No signed agreements yet','尚無已簽署的合約')}</h3><p class="m">${L('Your agreement appears here after you sign it on a project page.','在專案頁面簽署後，合約會出現在這裡。')}</p></div>`}
+ </div></section>`}
 function vReview(){
  const F=UI.rv||(UI.rv={role:'',tried:'',rating:0,liked:'',concerns:'',use:'',fee:'',comments:'',name:'',quote:false});
  if(UI.rvDone)return `<section class="band"><div class="wrap"><div class="card" style="max-width:640px;margin:0 auto;text-align:center"><h3 style="font-size:36px">${L('Thank you! 🙏','謝謝你！🙏')}</h3><p class="m">${L('Your review was sent to the CREWUP team. It helps us decide what to build next.','你的回饋已送給 CREWUP 團隊，這能幫助我們決定下一步。')}</p><div class="row" style="justify-content:center;margin-top:14px"><a class="b gh" href="#home">${L('Back to CREWUP','回到 CREWUP')}</a></div></div></div></section>`;
@@ -1284,7 +1314,7 @@ function deliver(p,tid,files,note,sim,exId){
 
 
 /* ---------- render ---------- */
-const views={guide:vGuide,review:vReview,home:vHome,how:vHome,explore:vExplore,saved:vSaved,crew:vCrew,projects:vProjects,profile:vProfile,earnings:vEarnings};
+const views={contracts:vContracts,guide:vGuide,review:vReview,home:vHome,how:vHome,explore:vExplore,saved:vSaved,crew:vCrew,projects:vProjects,profile:vProfile,earnings:vEarnings};
 let lastView='';
 function render(keep){
  const h=LH.hash.slice(1)||'home',[v,...r]=h.split('-'),id=r.join('-');
@@ -1337,6 +1367,7 @@ document.addEventListener('click',async e=>{
  else if(a==='demoinq'){const u=me();if(!u?.talentId){toast('Set up your talent profile first');LH.hash='profile';return}demoInquiry(u.talentId)}
  else if(a==='sendreview'){sendReview(b)}
  else if(a==='cpdf'&&p){const rl=role(p);downloadContract(p,rl==='client'?'client':'talent',rl==='client'?null:me()?.talentId,false)}
+ else if(a==='cpdf2'&&p){downloadContract(p,b.dataset.v,b.dataset.v==='client'?null:me()?.talentId,false)}
  else if(a==='cpdfs'){downloadContract(null,b.dataset.v,null,true)}
  else if(a==='gtab'){UI.gtab=b.dataset.v;render(true)}
  else if(a==='gdone'){if(!$('#g-ok')?.checked){toast(L('Please tick “Yes, I understand” first','請先勾選「是的，我了解」'));return}setUnderstood();LH.hash=me()?.talentId||PANE==='talent'?'projects':'explore'}

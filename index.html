@@ -126,7 +126,7 @@ footer a{color:#fff}
 <footer class="band">
   <div class="wrap">
     <div><div class="row"><span class="cu">CU</span><span class="wm" style="color:#fff">CREWUP</span></div><p style="margin:8px 0 0">Find. Match. Collaborate. Managed creative crews with escrow-protected payments.</p></div>
-    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 18:45</div>
+    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 19:20</div>
     
     <div class="small" style="color:#9fbfb0;max-width:520px">Test version for the GMBA final project. Accounts, projects and payments are simulated and saved only in this browser. Talent profiles and ratings are sample data; photos are free stock images from Pexels, not the real creatives. Please don’t enter real personal or bank details.</div>
   </div>
@@ -742,6 +742,7 @@ function contract(p,r,tid){
  ${mine?`<details><summary>Your terms (signed ${clock(mine.t)})</summary>${list(r)}</details>`:`<b style="display:block;margin-top:12px">Your terms as ${r==='client'?'the client':'the creative'}</b>${list(r)}`}
  <details><summary>${r==='client'?'What the creative agrees to':'What the client agrees to'}</summary>${list(other)}</details>
  <p class="small" style="margin-top:8px">Disputes are handled by your CREWUP coordinator, and the payment stays in escrow until they are resolved. Sample contract for testing; a real one should be checked by a lawyer.</p>
+ <button class="b gh sm" data-act="cpdf" data-p="${p.id}" style="margin-top:10px">⬇ ${cs&&p.team.every(t=>ts[t])?L('Download signed contract (PDF)','下載已簽署合約（PDF）'):L('Download contract (PDF)','下載合約（PDF）')}</button>
  ${mine?'':`<label class="l" for="sgname">Type your full name to sign</label><input class="in" id="sgname" placeholder="Full name" value="${esc(UI.sg||'')}">
  <label class="row" style="margin-top:10px;gap:10px;font-size:15px;flex-wrap:nowrap"><input type="checkbox" id="sgok" style="flex:none;width:22px;height:22px;accent-color:var(--pri)"> I have read and agree to these terms, including no payment outside CREWUP.</label>
  <button class="b" data-act="sign" data-p="${p.id}" style="margin-top:12px">Sign contract</button>`}</div>`}
@@ -988,7 +989,7 @@ function setupGate(){return `<section class="band"><div class="wrap"><div class=
 function GUIDE(){return {
  client:[[L('Find','搜尋'),L('Search photographers, video editors and designers by city, style and rating.','依城市、風格與評分搜尋攝影師、剪輯師與設計師。')],[L('Send one brief','送出一份需求'),L('Pick one creative or a crew, describe the job and add reference photos.','選擇一位創作者或整組團隊，描述工作並附上參考照片。')],[L('Talent confirms','創作者確認'),L('Your coordinator checks the date and scope; the creative accepts.','專屬協調員確認日期與範圍，創作者接案。')],[L('Sign & pay into escrow','簽約並付款至託管'),L('Sign the collaboration contract. CREWUP holds your payment safely.','簽署合作合約，款項由 CREWUP 安全託管。')],[L('Review the work','審核作品'),L('Approve, or ask for one of your 2 free revisions.','確認作品，或使用 2 次免費修改。')],[L('Approve & rate','確認並評分'),L('CREWUP releases the payment to the creative. Then you leave a review.','CREWUP 將款項撥給創作者，接著你留下評價。')]],
  talent:[[L('Create your profile','建立你的檔案'),L('Name, skills, rate, location, experience, bio and 3+ portfolio images.','名稱、技能、費用、地點、經驗、自我介紹與 3 張以上作品。')],[L('Add a payout account','新增收款帳戶'),L('Saved once in your profile, used for every project.','只需在檔案中設定一次，每個專案都會使用。')],[L('Get an inquiry','收到詢問'),L('Read the brief and reference photos, then confirm the collaboration.','閱讀需求與參考照片，然後確認合作。')],[L('Sign the contract','簽署合約'),L('The client pays into escrow, so the money is secured before you start.','客戶先付款至託管，開工前款項已有保障。')],[L('Deliver & revise','交件與修改'),L('Upload your work; up to 2 free revision rounds.','上傳作品；最多 2 次免費修改。')],[L('Get paid','收款'),L('When the client approves, you receive 90% of the rate.','客戶確認後，你會收到費用的 90%。')]],
- rules:[[L('📄 Collaboration contract','📄 合作合約'),L('Both sides sign a digital contract with scope, deadline, deliverables and usage rights before work starts.','開工前雙方簽署數位合約，載明範圍、期限、交付內容與使用權。')],[L('🔒 Escrow payment','🔒 託管付款'),L('The client pays CREWUP first. The money is released only after the client approves the final work.','客戶先付款給 CREWUP，客戶確認最終作品後才撥款。')],[L('↻ 2 free revisions','↻ 2 次免費修改'),L('Two revision rounds are included. Extra rounds are paid per photo or file.','包含兩次修改，額外修改依照片或檔案計費。')],[L('✕ Cancellation','✕ 取消規則'),L('Free within 24 h of booking. After that, 25% (2+ days before) or 50% (less than 2 days) goes to the creative.','預約後 24 小時內免費取消；之後，開工前 2 天以上取消需付 25%，不足 2 天需付 50% 給創作者。')],[L('💰 10% platform fee','💰 10% 平台費'),L('Free to join. CREWUP keeps 10% of each project; the creative receives 90%.','免費加入。CREWUP 每個專案收取 10%，創作者獲得 90%。')],[L('🛡 Stay on CREWUP','🛡 在 CREWUP 內合作'),L('Chat and pay only on CREWUP, so the contract and escrow protect both sides.','只在 CREWUP 內溝通與付款，合約與託管才能保障雙方。')]]}}
+ rules:[[L('📄 Collaboration contract','📄 合作合約'),L('Both sides sign a digital contract with scope, deadline, deliverables and usage rights before work starts, and can download it as a PDF.','開工前雙方簽署數位合約，載明範圍、期限、交付內容與使用權，並可下載 PDF。')],[L('🔒 Escrow payment','🔒 託管付款'),L('The client pays CREWUP first. The money is released only after the client approves the final work.','客戶先付款給 CREWUP，客戶確認最終作品後才撥款。')],[L('↻ 2 free revisions','↻ 2 次免費修改'),L('Two revision rounds are included. Extra rounds are paid per photo or file.','包含兩次修改，額外修改依照片或檔案計費。')],[L('✕ Cancellation','✕ 取消規則'),L('Free within 24 h of booking. After that, 25% (2+ days before) or 50% (less than 2 days) goes to the creative.','預約後 24 小時內免費取消；之後，開工前 2 天以上取消需付 25%，不足 2 天需付 50% 給創作者。')],[L('💰 10% platform fee','💰 10% 平台費'),L('Free to join. CREWUP keeps 10% of each project; the creative receives 90%.','免費加入。CREWUP 每個專案收取 10%，創作者獲得 90%。')],[L('🛡 Stay on CREWUP','🛡 在 CREWUP 內合作'),L('Chat and pay only on CREWUP, so the contract and escrow protect both sides.','只在 CREWUP 內溝通與付款，合約與託管才能保障雙方。')]]}}
 function understood(){try{return localStorage.getItem('crewup-understood')==='1'}catch(e){return !!UI.und}}
 function setUnderstood(){UI.und=true;try{localStorage.setItem('crewup-understood','1')}catch(e){}}
 function stepsHTML(list){return `<div class="gsteps">${list.map(([t,d],i)=>`<div class="gstep"><div class="n">${i+1}</div><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>`}
@@ -1005,7 +1006,7 @@ function vGuide(){
  <h3 style="margin-top:28px">${L('Rules both sides agree to','雙方同意的規則')}</h3>
  ${rulesHTML()}
  ${okHTML('g-ok')}
- <div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="b" data-act="gdone">${L('Got it, let’s start','了解，開始使用')}</button><button class="b gh" data-act="intro">${L('Replay the introduction','重播介紹')}</button></div>
+ <div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="b" data-act="gdone">${L('Got it, let’s start','了解，開始使用')}</button><button class="b gh" data-act="intro">${L('Replay the introduction','重播介紹')}</button><button class="b gh" data-act="cpdfs">⬇ ${L('Sample contract (PDF)','合約範本（PDF）')}</button></div>
  </div></section>`}
 function introOpen(i){UI.intro=i||0;const el=$('#intro');if(!el)return;el.style.display='grid';introDraw()}
 function introClose(){const el=$('#intro');if(el)el.style.display='none';try{localStorage.setItem('crewup-intro-seen','1')}catch(e){}}
@@ -1019,6 +1020,61 @@ function introDraw(){const i=UI.intro,G=GUIDE(),n=4;
  <div class="idots">${pages.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('')}</div>
  <div class="row" style="margin-top:14px;justify-content:space-between">${i>0?`<button class="b gh" data-act="introgo" data-v="${i-1}">← ${L('Back','上一步')}</button>`:'<span></span>'}${i<n-1?`<button class="b" data-act="introgo" data-v="${i+1}">${L('Next','下一步')} →</button>`:`<button class="b" data-act="introdone">${L('Start using CREWUP','開始使用 CREWUP')}</button>`}</div>`;
  i18n($('#introbox'))}
+
+/* ---------- contract PDF (built in the browser, no server) ---------- */
+function pdfSafe(x){return String(x==null?'':x).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/[•·]/g,'-').replace(/✓/g,'').replace(/…/g,'...').replace(/×/g,'x').replace(/≠/g,'is not').replace(/[^\x20-\x7E]/g,'?')}
+function pdfW(str,size){let w=0;for(const c of str){w+=/[ijlI.,:;'|!]/.test(c)?.28:/[mwMW@]/.test(c)?.86:/[A-Z]/.test(c)?.68:/[0-9]/.test(c)?.56:c===' '?.28:.53}return w*size*1.04}
+function makePDF(blocks){
+ const W=595,H=842,M=50,TW=W-2*M,pages=[];let ops=[],y=H-M;
+ const esc=t=>t.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+ const newPage=()=>{pages.push(ops);ops=[];y=H-M};
+ const need=h=>{if(y-h<M+20)newPage()};
+ const text=(t,x,yy,size,bold,col)=>ops.push(`${col||'0.1 0.13 0.11'} rg BT /${bold?'F2':'F1'} ${size} Tf ${x.toFixed(1)} ${yy.toFixed(1)} Td (${esc(t)}) Tj ET`);
+ const wrap=(t,size,width)=>{const out=[];let line='';for(const w of t.split(' ')){const tr=line?line+' '+w:w;if(pdfW(tr,size)>width&&line){out.push(line);line=w}else line=tr}if(line)out.push(line);return out};
+ for(const b of blocks){
+  if(b.t==='bar'){need(70);ops.push(`0.07 0.63 0.42 rg ${M} ${y-46} ${TW} 52 re f`);text(b.text,M+14,y-20,17,true,'1 1 1');text(b.sub||'',M+14,y-37,9,false,'0.9 1 0.95');y-=64}
+  else if(b.t==='stamp'){need(30);const col=b.ok?'0.07 0.5 0.33':'0.75 0.33 0.1';ops.push(`${b.ok?'0.91 0.97 0.94':'1 0.95 0.9'} rg ${M} ${y-20} ${TW} 24 re f`);text(b.text,M+10,y-12,10,true,col);y-=32}
+  else if(b.t==='h'){need(34);y-=8;text(b.text,M,y-12,12,true,'0.06 0.24 0.18');ops.push(`0.8 0.88 0.84 RG 0.6 w ${M} ${y-17} m ${M+TW} ${y-17} l S`);y-=26}
+  else if(b.t==='kv'){const lines=wrap(b.v,10,TW-150);need(lines.length*14+4);text(b.k,M,y-10,10,true);lines.forEach((l,i)=>text(l,M+150,y-10-i*14,10));y-=lines.length*14+4}
+  else if(b.t==='li'){const lines=wrap(b.text,10,TW-16);need(lines.length*14+4);text('-',M+2,y-10,10,true,'0.07 0.63 0.42');lines.forEach((l,i)=>text(l,M+16,y-10-i*14,10));y-=lines.length*14+4}
+  else if(b.t==='p'){const sz=b.size||10,lines=wrap(b.text,sz,TW);need(lines.length*(sz+4)+4);lines.forEach((l,i)=>text(l,M,y-sz-i*(sz+4),sz,b.bold,b.col));y-=lines.length*(sz+4)+6}
+  else if(b.t==='sig'){need(58);ops.push(`0.97 0.96 0.93 rg ${M} ${y-50} ${TW} 50 re f`);text(b.role,M+10,y-14,9,true,'0.35 0.4 0.37');text(b.name||'(not signed yet)',M+10,y-32,b.name?14:11,!!b.name,b.name?'0.06 0.24 0.18':'0.6 0.55 0.5');text(b.when||'',M+260,y-32,9,false,'0.35 0.4 0.37');y-=58}
+  else if(b.t==='sp')y-=b.h||8}
+ pages.push(ops);
+ const objs=[],add=o=>(objs.push(o),objs.length);
+ add('<< /Type /Catalog /Pages 2 0 R >>');add('');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ const kids=[];pages.forEach((o,i)=>{o.push(`0.45 0.5 0.47 rg BT /F1 8 Tf ${M} 28 Td (${esc('CREWUP - GMBA class test project. Sample contract, not legal advice. Page '+(i+1)+' of '+pages.length)}) Tj ET`);const st=o.join('\n');const c=add(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${c} 0 R >>`))});
+ objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+ let out='%PDF-1.4\n';const off=[];objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+ const x=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+ return new Blob([out],{type:'application/pdf'})}
+function contractBlocks(p,sample){
+ const S=pdfSafe,cl=sample?{name:'[Client name]'}:(DB.users.find(u=>u.id===p.client)||{name:'Client'}),ts=p.tsign||{},cs=p.sign;
+ const all=!sample&&cs&&p.team.every(t=>ts[t]);const when=t=>t?new Date(t).toISOString().replace('T',' ').slice(0,16)+' UTC':'';
+ const B=[{t:'bar',text:'Project Collaboration Contract',sub:S(`CREWUP  |  Contract no. CU-${p.num||'SAMPLE'}  |  Generated ${new Date().toISOString().slice(0,10)}`)},
+  {t:'stamp',ok:all,text:sample?'SAMPLE CONTRACT - shows the terms every CREWUP project uses':all?'SIGNED BY ALL PARTIES - this contract is in force':'DRAFT - waiting for signatures from all parties'},
+  {t:'h',text:'1. Parties'},{t:'kv',k:'Client',v:S(cl.name)},
+  ...p.team.map(tid=>{const t=T(tid)||{n:'[Creative name]',cat:'photo',dist:'',city:''};return {t:'kv',k:'Creative',v:S(`${t.n} - ${CATS[t.cat]||'Creative'}${t.city?`, ${t.dist}, ${t.city}`:''}`)}}),
+  {t:'kv',k:'Platform & escrow',v:'CREWUP coordinates the project and holds the payment in escrow until the client approves the final work.'},
+  {t:'h',text:'2. Project'},{t:'kv',k:'Project type',v:S(p.type)},{t:'kv',k:'Date & time',v:S(`${p.date||'[date]'}${p.time?', '+p.time:''}`)},
+  {t:'kv',k:'Location',v:S(p.mode==='remote'?'Online, no meeting':p.mode==='ship'?`Products shipped to the creative's studio (${p.dist||''}, ${p.city||''})`:`${p.venue?p.venue+', ':''}${p.dist||''}, ${p.city||''}`)},
+  {t:'kv',k:'First draft due',v:sample?'7 days after the project date':S(String(dueDraft(p)))},
+  ...(p.brief?[{t:'kv',k:'Brief',v:S(p.brief)}]:[]),
+  {t:'h',text:'3. Price & payment'},{t:'kv',k:'Total price',v:S(nt(p.amount))+' (paid by the client to CREWUP escrow)'},
+  {t:'kv',k:'Creative payout',v:S(nt(p.amount*.9))+' (90%), released after approval'},{t:'kv',k:'CREWUP fee',v:S(nt(p.amount*.1))+' (10%)'},
+  {t:'h',text:'4. The client agrees to'},...TERMS.client(p).map(x=>({t:'li',text:S(x)})),
+  {t:'h',text:'5. The creative agrees to'},...TERMS.talent(p).map(x=>({t:'li',text:S(x)})),
+  {t:'h',text:'6. Disputes'},{t:'p',text:'If the work does not match the agreed brief, either side can report a problem. The CREWUP coordinator reviews the brief, the chat and the files; the payment stays in escrow until the issue is resolved by a replacement, a revision or a partial refund.'},
+  {t:'h',text:'7. Signatures'},{t:'p',text:'Signed electronically on CREWUP by typing the full name and agreeing to the terms above.',size:9,col:'0.35 0.4 0.37'},
+  {t:'sig',role:'CLIENT',name:cs&&!sample?S(cs.name):'',when:cs&&!sample?'Signed '+when(cs.t):''},
+  ...p.team.map(tid=>({t:'sig',role:'CREATIVE - '+S((T(tid)||{n:'[Creative name]'}).n).toUpperCase(),name:ts[tid]&&!sample?S(ts[tid].name):'',when:ts[tid]&&!sample?'Signed '+when(ts[tid].t):''})),
+  {t:'sp',h:6},{t:'p',text:'This is a test version made for a GMBA class project. No real money moves. A real contract should be reviewed by a lawyer before use.',size:8,col:'0.45 0.5 0.47'}];
+ return B}
+function samplePrj(){return {num:'SAMPLE',team:[null],type:'Food & menu photos',date:dPlus(today(),14),time:'',mode:'onsite',venue:'',dist:'[district]',city:'[city]',brief:'',amount:6500,priv:false,tsign:{}}}
+function downloadContract(p,sample){
+ if(sample){const sp=samplePrj();const blk=contractBlocks(sp,true);blk.forEach(b=>{if(b.t==='kv'&&b.k==='Creative')b.v='[Creative name] - Photographer, video editor or designer'});blk.forEach(b=>{if(b.t==='sig'&&b.role.startsWith('CREATIVE'))b.role='CREATIVE'});return saveBlob(makePDF(blk),'CREWUP-sample-contract.pdf')}
+ saveBlob(makePDF(contractBlocks(p,false)),`CREWUP-contract-${p.num}.pdf`)}
+function saveBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);toast(L('Contract PDF downloaded','合約 PDF 已下載'))}
 function vReview(){
  const F=UI.rv||(UI.rv={role:'',tried:'',rating:0,liked:'',concerns:'',use:'',fee:'',comments:'',name:'',quote:false});
  if(UI.rvDone)return `<section class="band"><div class="wrap"><div class="card" style="max-width:640px;margin:0 auto;text-align:center"><h3 style="font-size:36px">${L('Thank you! 🙏','謝謝你！🙏')}</h3><p class="m">${L('Your review was sent to the CREWUP team. It helps us decide what to build next.','你的回饋已送給 CREWUP 團隊，這能幫助我們決定下一步。')}</p><div class="row" style="justify-content:center;margin-top:14px"><a class="b gh" href="#home">${L('Back to CREWUP','回到 CREWUP')}</a></div></div></div></section>`;
@@ -1273,6 +1329,8 @@ document.addEventListener('click',async e=>{
  else if(a==='faq'){UI.faq=b.dataset.v;render(true)}
  else if(a==='demoinq'){const u=me();if(!u?.talentId){toast('Set up your talent profile first');LH.hash='profile';return}demoInquiry(u.talentId)}
  else if(a==='sendreview'){sendReview(b)}
+ else if(a==='cpdf'&&p){downloadContract(p,false)}
+ else if(a==='cpdfs'){downloadContract(null,true)}
  else if(a==='gtab'){UI.gtab=b.dataset.v;render(true)}
  else if(a==='gdone'){if(!$('#g-ok')?.checked){toast(L('Please tick “Yes, I understand” first','請先勾選「是的，我了解」'));return}setUnderstood();LH.hash=me()?.talentId||PANE==='talent'?'projects':'explore'}
  else if(a==='intro'){introOpen(0)}

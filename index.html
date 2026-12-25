@@ -55,6 +55,19 @@ body:has(.cbar) .fbk{bottom:96px}
 .rvstars label.on{color:#F5A524}
 .rvguide{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}@media(max-width:700px){.rvguide{grid-template-columns:1fr}}
 .rvguide ol{margin:6px 0 0;padding-left:20px;line-height:1.6}
+.gtabs{display:flex;gap:8px;margin-top:14px}
+.gsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.gstep{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.gstep .n{width:30px;height:30px;border-radius:50%;background:#13A06B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
+.gstep h4{margin:0 0 4px;font-size:17px}.gstep p{margin:0;font-size:14px;color:var(--soft,#5b6660);line-height:1.45}
+.grules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.grule{background:#F3FBF7;border:1px solid #CDEFE0;border-radius:18px;padding:14px 16px}.grule h4{margin:0 0 4px;font-size:16px}.grule p{margin:0;font-size:14px;line-height:1.45}
+.gok{display:flex;gap:10px;align-items:flex-start;background:#FFF8E6;border:1.5px solid #F2D58A;border-radius:16px;padding:14px 16px;margin-top:16px;cursor:pointer}
+.gok input{margin-top:3px;width:20px;height:20px;accent-color:#13A06B;flex:none}
+#intro{position:fixed;inset:0;z-index:60;background:rgba(10,15,12,.55);display:none;place-items:center;padding:16px}
+#intro .md{width:min(720px,100%)}
+.idots{display:flex;gap:6px;justify-content:center;margin-top:14px}.idots span{width:8px;height:8px;border-radius:50%;background:#D9D2C5}.idots span.on{background:#13A06B;width:22px;border-radius:4px}
+body.inpane #intro,body.pres #intro{display:none!important}
 </style>
 </head>
 <body>
@@ -113,12 +126,13 @@ footer a{color:#fff}
 <footer class="band">
   <div class="wrap">
     <div><div class="row"><span class="cu">CU</span><span class="wm" style="color:#fff">CREWUP</span></div><p style="margin:8px 0 0">Find. Match. Collaborate. Managed creative crews with escrow-protected payments.</p></div>
-    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 18:10</div>
+    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 18:45</div>
     
     <div class="small" style="color:#9fbfb0;max-width:520px">Test version for the GMBA final project. Accounts, projects and payments are simulated and saved only in this browser. Talent profiles and ratings are sample data; photos are free stock images from Pexels, not the real creatives. Please don’t enter real personal or bank details.</div>
   </div>
 </footer>
 <a class="fbk" href="#review" id="fbk">★ Give feedback</a>
+<div id="intro" role="dialog" aria-modal="true" aria-label="Welcome to CREWUP"><div class="md" id="introbox"></div></div>
 
 <div class="toast" id="toast" role="status"></div>
 <div class="ov" id="ov"><div class="md" id="md" role="dialog" aria-modal="true" aria-label="Account"></div></div>
@@ -488,7 +502,7 @@ function thumb(file,max=420){return new Promise(res=>{
 /* ---------- header ---------- */
 function head(v){
  const u=me(),fc=favs().length,cc=DB.crew.length;
- const L=PANE==='talent'?[['projects','My projects',myTurns()],['earnings','Earnings'],['profile','My profile'],['how','How it works']]:[['explore','Explore talent'],['how','How it works'],['crew','Squad builder',cc],['saved','Saved',fc],['projects','My projects',myTurns()]];
+ const L=PANE==='talent'?[['projects','My projects',myTurns()],['earnings','Earnings'],['profile','My profile'],['guide','How it works']]:[['explore','Explore talent'],['guide','How it works'],['crew','Squad builder',cc],['saved','Saved',fc],['projects','My projects',myTurns()]];
  $('#nav').innerHTML=L.map(([h,l,n])=>`<a href="#${h}" class="${v===h?'on':''}">${l}${n?`<b>${n}</b>`:''}</a>`).join('');
  $('#acc').innerHTML=`<button class="b gh sm" data-act="lang" aria-label="Language">${LANG==='zh'?'EN':'中文'}</button>`+(u?`${PANE==='talent'?'':'<a class="b sm pb" href="#crew">Post a brief</a>'}<details class="accm"><summary class="mea" aria-label="Account menu">${avU(u,38)}<span class="nm" style="font-size:15px">${esc(u.name.split(' ')[0])}</span><span aria-hidden="true" style="font-size:12px">▾</span></summary><div class="menu"><div class="small" style="padding:8px 12px 4px">${esc(u.name)}</div><a href="#profile">My profile</a><a href="#projects">My projects</a>${u.talentId?'<a href="#earnings">Earnings & withdraw</a>':''}<button data-act="login" data-tab="in">Switch account</button><button data-act="login" data-tab="new">Sign up a new account</button><button data-act="logout">Log out</button></div></details>`
   :`<button class="b gh sm" data-act="login" data-tab="in">Log in</button><button class="b sm" data-act="login" data-tab="new">Sign up</button>`);
@@ -970,6 +984,41 @@ function payoutCard(t){const a=wal(t.id).accts,d=a.find(x=>x.def)||a[0];
 const MINPF=3,EXPS=['Less than 1 year','1–2 years','3–5 years','More than 5 years'];
 function setupGate(){return `<section class="band"><div class="wrap"><div class="card" style="max-width:620px;margin:0 auto;text-align:center"><h3 style="font-size:34px">${L('Finish your talent profile first','請先完成創作者檔案')}</h3><p class="m">${L('Add your name, skills, rate, location, experience, bio and at least 3 portfolio images. Then clients can find you and you can receive projects.','填寫名稱、技能、費用、地點、經驗、自我介紹，以及至少 3 張作品。之後客戶就能找到你，你也能接案。')}</p><a class="b" href="#profile">${L('Set up my talent profile →','建立我的創作者檔案 →')}</a></div></div></section>`}
 
+
+function GUIDE(){return {
+ client:[[L('Find','搜尋'),L('Search photographers, video editors and designers by city, style and rating.','依城市、風格與評分搜尋攝影師、剪輯師與設計師。')],[L('Send one brief','送出一份需求'),L('Pick one creative or a crew, describe the job and add reference photos.','選擇一位創作者或整組團隊，描述工作並附上參考照片。')],[L('Talent confirms','創作者確認'),L('Your coordinator checks the date and scope; the creative accepts.','專屬協調員確認日期與範圍，創作者接案。')],[L('Sign & pay into escrow','簽約並付款至託管'),L('Sign the collaboration contract. CREWUP holds your payment safely.','簽署合作合約，款項由 CREWUP 安全託管。')],[L('Review the work','審核作品'),L('Approve, or ask for one of your 2 free revisions.','確認作品，或使用 2 次免費修改。')],[L('Approve & rate','確認並評分'),L('CREWUP releases the payment to the creative. Then you leave a review.','CREWUP 將款項撥給創作者，接著你留下評價。')]],
+ talent:[[L('Create your profile','建立你的檔案'),L('Name, skills, rate, location, experience, bio and 3+ portfolio images.','名稱、技能、費用、地點、經驗、自我介紹與 3 張以上作品。')],[L('Add a payout account','新增收款帳戶'),L('Saved once in your profile, used for every project.','只需在檔案中設定一次，每個專案都會使用。')],[L('Get an inquiry','收到詢問'),L('Read the brief and reference photos, then confirm the collaboration.','閱讀需求與參考照片，然後確認合作。')],[L('Sign the contract','簽署合約'),L('The client pays into escrow, so the money is secured before you start.','客戶先付款至託管，開工前款項已有保障。')],[L('Deliver & revise','交件與修改'),L('Upload your work; up to 2 free revision rounds.','上傳作品；最多 2 次免費修改。')],[L('Get paid','收款'),L('When the client approves, you receive 90% of the rate.','客戶確認後，你會收到費用的 90%。')]],
+ rules:[[L('📄 Collaboration contract','📄 合作合約'),L('Both sides sign a digital contract with scope, deadline, deliverables and usage rights before work starts.','開工前雙方簽署數位合約，載明範圍、期限、交付內容與使用權。')],[L('🔒 Escrow payment','🔒 託管付款'),L('The client pays CREWUP first. The money is released only after the client approves the final work.','客戶先付款給 CREWUP，客戶確認最終作品後才撥款。')],[L('↻ 2 free revisions','↻ 2 次免費修改'),L('Two revision rounds are included. Extra rounds are paid per photo or file.','包含兩次修改，額外修改依照片或檔案計費。')],[L('✕ Cancellation','✕ 取消規則'),L('Free within 24 h of booking. After that, 25% (2+ days before) or 50% (less than 2 days) goes to the creative.','預約後 24 小時內免費取消；之後，開工前 2 天以上取消需付 25%，不足 2 天需付 50% 給創作者。')],[L('💰 10% platform fee','💰 10% 平台費'),L('Free to join. CREWUP keeps 10% of each project; the creative receives 90%.','免費加入。CREWUP 每個專案收取 10%，創作者獲得 90%。')],[L('🛡 Stay on CREWUP','🛡 在 CREWUP 內合作'),L('Chat and pay only on CREWUP, so the contract and escrow protect both sides.','只在 CREWUP 內溝通與付款，合約與託管才能保障雙方。')]]}}
+function understood(){try{return localStorage.getItem('crewup-understood')==='1'}catch(e){return !!UI.und}}
+function setUnderstood(){UI.und=true;try{localStorage.setItem('crewup-understood','1')}catch(e){}}
+function stepsHTML(list){return `<div class="gsteps">${list.map(([t,d],i)=>`<div class="gstep"><div class="n">${i+1}</div><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>`}
+function rulesHTML(){return `<div class="grules">${GUIDE().rules.map(([t,d])=>`<div class="grule"><h4>${t}</h4><p>${d}</p></div>`).join('')}</div>`}
+function okHTML(id){return `<label class="gok"><input type="checkbox" id="${id}" ${understood()?'checked':''}><span><b>${L('Yes, I understand','是的，我了解')}</b><br><span class="small">${L('I understand how CREWUP works: the collaboration contract, escrow payment, 2 free revisions, cancellation rules and the 10% fee.','我了解 CREWUP 的運作方式：合作合約、託管付款、2 次免費修改、取消規則與 10% 平台費。')}</span></span></label>`}
+function vGuide(){
+ const tab=UI.gtab||(PANE==='talent'?'talent':'client'),G=GUIDE();
+ return `<section class="band"><div class="wrap" style="max-width:1040px">
+ <span class="pill">${L('Guide','使用介紹')}</span>
+ <h2 style="margin-top:10px">${L('How CREWUP works','CREWUP 如何運作')}</h2>
+ <p class="m">${L('CREWUP is a managed platform: we match small businesses with photographers, video editors and designers, and we protect both sides with a contract and escrow payment.','CREWUP 是代管式平台：我們為小型店家媒合攝影師、剪輯師與設計師，並以合約與託管付款保障雙方。')}</p>
+ <div class="gtabs tabs"><button data-act="gtab" data-v="client" aria-pressed="${tab==='client'}">${L('🏪 For businesses','🏪 給店家')}</button><button data-act="gtab" data-v="talent" aria-pressed="${tab==='talent'}">${L('🎨 For creatives','🎨 給創作者')}</button></div>
+ ${stepsHTML(G[tab])}
+ <h3 style="margin-top:28px">${L('Rules both sides agree to','雙方同意的規則')}</h3>
+ ${rulesHTML()}
+ ${okHTML('g-ok')}
+ <div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="b" data-act="gdone">${L('Got it, let’s start','了解，開始使用')}</button><button class="b gh" data-act="intro">${L('Replay the introduction','重播介紹')}</button></div>
+ </div></section>`}
+function introOpen(i){UI.intro=i||0;const el=$('#intro');if(!el)return;el.style.display='grid';introDraw()}
+function introClose(){const el=$('#intro');if(el)el.style.display='none';try{localStorage.setItem('crewup-intro-seen','1')}catch(e){}}
+function introDraw(){const i=UI.intro,G=GUIDE(),n=4;
+ const pages=[
+  `<span class="pill">${L('Welcome','歡迎')}</span><h2 style="margin-top:10px">${L('Welcome to CREWUP','歡迎來到 CREWUP')}</h2><p class="m">${L('From match to collaboration, in one place. Small businesses send one brief; CREWUP finds the right photographer, video editor or designer and manages the project, with the payment held safely until the work is approved.','從媒合到合作，一站完成。店家只要送出一份需求，CREWUP 就會找到合適的攝影師、剪輯師或設計師並管理專案，款項在作品確認前都會安全託管。')}</p><div class="gsteps" style="grid-template-columns:1fr 1fr 1fr"><div class="gstep"><h4>${L('Find','搜尋')}</h4><p>${L('Vetted creatives near you','你附近經審核的創作者')}</p></div><div class="gstep"><h4>${L('Match','媒合')}</h4><p>${L('One brief, one ready crew','一份需求，一組團隊')}</p></div><div class="gstep"><h4>${L('Collaborate','合作')}</h4><p>${L('Contract, escrow, revisions','合約、託管、修改')}</p></div></div><p class="small" style="margin-top:12px">${L('This is a test version for a GMBA class project. No real money moves.','這是 GMBA 課堂專案的測試版本，不會有真實金流。')}</p>`,
+  `<span class="pill">${L('Step by step · businesses','流程 · 店家')}</span><h3 style="margin-top:10px">${L('If you want to hire creatives','如果你想雇用創作者')}</h3>${stepsHTML(G.client)}`,
+  `<span class="pill">${L('Step by step · creatives','流程 · 創作者')}</span><h3 style="margin-top:10px">${L('If you work as a creative','如果你是創作者')}</h3>${stepsHTML(G.talent)}`,
+  `<span class="pill">${L('Before you start','開始之前')}</span><h3 style="margin-top:10px">${L('The rules that protect both sides','保障雙方的規則')}</h3>${rulesHTML()}${okHTML('i-ok')}`];
+ $('#introbox').innerHTML=`<div class="row"><span class="cu">CU</span><span class="wm">CREWUP</span><span class="sp"></span><button class="b gh sm" data-act="introskip">${L('Skip','略過')}</button></div><div style="margin-top:12px">${pages[i]}</div>
+ <div class="idots">${pages.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('')}</div>
+ <div class="row" style="margin-top:14px;justify-content:space-between">${i>0?`<button class="b gh" data-act="introgo" data-v="${i-1}">← ${L('Back','上一步')}</button>`:'<span></span>'}${i<n-1?`<button class="b" data-act="introgo" data-v="${i+1}">${L('Next','下一步')} →</button>`:`<button class="b" data-act="introdone">${L('Start using CREWUP','開始使用 CREWUP')}</button>`}</div>`;
+ i18n($('#introbox'))}
 function vReview(){
  const F=UI.rv||(UI.rv={role:'',tried:'',rating:0,liked:'',concerns:'',use:'',fee:'',comments:'',name:'',quote:false});
  if(UI.rvDone)return `<section class="band"><div class="wrap"><div class="card" style="max-width:640px;margin:0 auto;text-align:center"><h3 style="font-size:36px">${L('Thank you! 🙏','謝謝你！🙏')}</h3><p class="m">${L('Your review was sent to the CREWUP team. It helps us decide what to build next.','你的回饋已送給 CREWUP 團隊，這能幫助我們決定下一步。')}</p><div class="row" style="justify-content:center;margin-top:14px"><a class="b gh" href="#home">${L('Back to CREWUP','回到 CREWUP')}</a></div></div></div></section>`;
@@ -1053,7 +1102,8 @@ function modal(open,why){
   <label class="l">What do you want to do?</label>
   <label class="opt"><input type="radio" name="su-r" value="client" ${PANE==='talent'?'':'checked'}><span><b style="font-weight:600">I want to hire creatives</b><br><span class="small">Find talent, build a crew and manage projects.</span></span></label>
   <label class="opt"><input type="radio" name="su-r" value="talent" ${PANE==='talent'?'checked':''}><span><b style="font-weight:600">I want to work as a creative</b><br><span class="small">Create a talent profile and get project inquiries.</span></span></label>
-  <button class="b" data-act="signup" style="width:100%;margin-top:16px">Create account</button>`
+  <label class="gok" style="margin-top:14px"><input type="checkbox" id="su-ok" ${understood()?'checked':''}><span><b>${L('Yes, I understand','是的，我了解')}</b><br><span class="small">${L('the contract, escrow payment, 2 free revisions, cancellation rules and 10% fee.','合約、託管付款、2 次免費修改、取消規則與 10% 平台費。')} <a href="#guide" data-act="close">${L('Read the guide','閱讀介紹')}</a></span></span></label>
+  <button class="b" data-act="signup" style="width:100%;margin-top:12px">Create account</button>`
  :`${acc.length?`<label class="l">Accounts on this device</label>${acc.map(a=>`<button class="li" style="width:100%;text-align:left" data-act="loginas" data-id="${a.id}">${avU(a,38)}<span style="flex:1">${esc(a.name)}<br><span class="small">${a.talentId?'Client & creative':'Client'}</span></span>›</button>`).join('')}`:'<p class="m" style="margin-top:14px">No accounts on this device yet. Create one, or try a sample creative account below.</p>'}
   ${['sarah','james','alex'].every(id=>acc.some(a=>a.talentId===id))?'':'<label class="l samp-l">Sample creative accounts (to test the talent side)</label>'}${['sarah','james','alex'].filter(id=>!acc.some(a=>a.talentId===id)).map(id=>T(id)).filter(Boolean).map(t=>`<button class="li" style="width:100%;text-align:left" data-act="loginsample" data-id="${t.id}">${avT(t,38)}<span style="flex:1">${esc(t.n)}<br><span class="small">${CATS[t.cat]}</span></span>›</button>`).join('')}`}
  <p class="small" style="margin-top:16px">Test version: no password needed. Accounts are saved only in this browser, so please don’t use real personal data.</p>`;
@@ -1171,7 +1221,7 @@ function deliver(p,tid,files,note,sim,exId){
 
 
 /* ---------- render ---------- */
-const views={review:vReview,home:vHome,how:vHome,explore:vExplore,saved:vSaved,crew:vCrew,projects:vProjects,profile:vProfile,earnings:vEarnings};
+const views={guide:vGuide,review:vReview,home:vHome,how:vHome,explore:vExplore,saved:vSaved,crew:vCrew,projects:vProjects,profile:vProfile,earnings:vEarnings};
 let lastView='';
 function render(keep){
  const h=LH.hash.slice(1)||'home',[v,...r]=h.split('-'),id=r.join('-');
@@ -1200,7 +1250,7 @@ document.addEventListener('click',async e=>{
  else if(a==='login'){UI.loginTab=b.dataset.tab||'new';modal(true)}
  else if(a==='close')modal(false);
  else if(a==='ltab'){UI.loginTab=b.dataset.v;modal(true)}
- else if(a==='signup'){const n=$('#su-n').value.trim();if(!n){toast('Please enter your name');$('#su-n').focus();return}const r=document.querySelector('input[name=su-r]:checked').value;const u={id:uid('u'),name:n,email:$('#su-e').value.trim(),created:Date.now()};DB.users.push(u);if(r==='talent'){u.wantTalent=true;UI.after=()=>{UI.scrollBecome=true;LH.hash='profile';render()}}else if(!UI.after)UI.after=()=>{LH.hash='explore'};login(u.id)}
+ else if(a==='signup'){const n=$('#su-n').value.trim();if(!n){toast('Please enter your name');$('#su-n').focus();return}if($('#su-ok')&&!$('#su-ok').checked){toast(L('Please tick “Yes, I understand” first','請先勾選「是的，我了解」'));return}setUnderstood();const r=document.querySelector('input[name=su-r]:checked').value;const u={id:uid('u'),name:n,email:$('#su-e').value.trim(),created:Date.now()};DB.users.push(u);if(r==='talent'){u.wantTalent=true;UI.after=()=>{UI.scrollBecome=true;LH.hash='profile';render()}}else if(!UI.after)UI.after=()=>{LH.hash='explore'};login(u.id)}
  else if(a==='loginas')login(id);
  else if(a==='loginsample'){let u=DB.users.find(x=>x.talentId===id);if(!u){u={id:uid('u'),name:T(id).n,email:'',talentId:id,created:Date.now()};DB.users.push(u)}login(u.id)}
  else if(a==='logout'){DB.me=null;save();LH.hash='home';render();toast('Logged out')}
@@ -1222,7 +1272,13 @@ document.addEventListener('click',async e=>{
  else if(a==='how'){UI.how=b.dataset.v;render(true)}
  else if(a==='faq'){UI.faq=b.dataset.v;render(true)}
  else if(a==='demoinq'){const u=me();if(!u?.talentId){toast('Set up your talent profile first');LH.hash='profile';return}demoInquiry(u.talentId)}
- else if(a==='sendreview'){sendReview(b)}else if(a==='acadd'){const tid=me()?.talentId;if(!tid)return;const bank=$('#pa-bank').value,holder=$('#pa-holder').value.trim(),l4=$('#pa-last4').value.trim(),nm=x=>x.toLowerCase().replace(/\s+/g,'');
+ else if(a==='sendreview'){sendReview(b)}
+ else if(a==='gtab'){UI.gtab=b.dataset.v;render(true)}
+ else if(a==='gdone'){if(!$('#g-ok')?.checked){toast(L('Please tick “Yes, I understand” first','請先勾選「是的，我了解」'));return}setUnderstood();LH.hash=me()?.talentId||PANE==='talent'?'projects':'explore'}
+ else if(a==='intro'){introOpen(0)}
+ else if(a==='introgo'){if(UI.intro===3&&$('#i-ok')?.checked)setUnderstood();introOpen(+b.dataset.v)}
+ else if(a==='introskip'){introClose()}
+ else if(a==='introdone'){if(!$('#i-ok')?.checked){toast(L('Please tick “Yes, I understand” first','請先勾選「是的，我了解」'));return}setUnderstood();introClose();render(true)}else if(a==='acadd'){const tid=me()?.talentId;if(!tid)return;const bank=$('#pa-bank').value,holder=$('#pa-holder').value.trim(),l4=$('#pa-last4').value.trim(),nm=x=>x.toLowerCase().replace(/\s+/g,'');
   if(!/^\d{4}$/.test(l4)){toast('Enter exactly the last 4 digits');$('#pa-last4').focus();return}
   if(nm(holder)!==nm(T(tid).n)&&nm(holder)!==nm(me().name)){toast('The account must be in your own name ('+T(tid).n+')');return}
   let bk=bank,intl=false;if(bank===INTL){const co=$('#pa-country').value.trim(),bn=$('#pa-bname').value.trim(),sw=$('#pa-swift').value.trim().toUpperCase();if(!co||!bn){toast('Enter the country and bank name');return}if(!/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(sw)){toast('Enter a valid SWIFT / BIC code (8 or 11 characters)');$('#pa-swift').focus();return}bk=bn+' · '+co+' · '+sw;intl=true}
@@ -1443,7 +1499,7 @@ function presView(){document.title='CREWUP · Presentation mode';[...document.bo
  $('#ps-reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.arm){clearTimeout(window.__arm);delete b.dataset.arm;b.textContent=tz('Reset demo');presSetup(true,null,true);toast(tz('Fresh demo: start by creating accounts on both screens'))}else{b.dataset.arm=1;b.textContent=tz('Click again to reset');window.__arm=setTimeout(()=>{delete b.dataset.arm;b.textContent=tz('Reset demo')},4000)}};
  $('#ps-exit').onclick=e=>{e.preventDefault();location.href=location.pathname+'#home'};
  if(!DB.presT)presSetup(false,null,true);else{presFrames();presLab()}}
-const start=d=>{if(PRES){presView();return}if(hotWas&&d&&d.db&&d.db.v===3)DB=usePane(d.db);if(!storeOk)toast('This browser blocks storage, so test data resets on refresh.');render()};
+const start=d=>{if(PRES){presView();return}setTimeout(()=>{let seen=false;try{seen=localStorage.getItem('crewup-intro-seen')==='1'}catch(e){}if(!PANE&&!seen&&!/^#(review|guide)/.test(LH.hash||''))introOpen(0)},400);if(hotWas&&d&&d.db&&d.db.v===3)DB=usePane(d.db);if(!storeOk)toast('This browser blocks storage, so test data resets on refresh.');render()};
 function reloadDB(){try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);if(d&&d.v===3){DB=usePane(d);return}}}catch(e){}DB=usePane(DB)}
 function paneSetup(fresh,tid){tid=tid||DB.presT||'sarah';if(fresh){const ow=DB.wallet;DB=usePane(seed());keepAccts(ow)}DB.presT=tid;let c=DB.users.find(u=>u.id==='u-pres');if(!c){c={id:'u-pres',name:'Kafe Senja',email:'',created:Date.now()};DB.users.push(c)}
  let t=DB.users.find(u=>u.talentId===tid);if(!t){t={id:uid('u'),name:T(tid).n,email:'',talentId:tid,created:Date.now()};DB.users.push(t)}

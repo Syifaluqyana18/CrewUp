@@ -42,27 +42,27 @@ label.l{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:560px){.g2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.req{color:#c2532b;font-weight:700}.tferr{background:#fff2ec;border:1.5px solid #e9a588;border-radius:14px;padding:12px 16px;margin:12px 0;color:#8a3415}.tferr ul{margin:6px 0 0;padding-left:20px}
-.fbk{position:fixed;left:18px;bottom:18px;z-index:30;background:var(--ink,#13211B);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:15px}
+.req{color:#c2532b;font-weight:700}.tferr{background:light-dark(#fff2ec,#3a1d12);border:1.5px solid light-dark(#e9a588,#8a4a2e);border-radius:14px;padding:12px 16px;margin:12px 0;color:light-dark(#8a3415,#ffc9ad)}.tferr ul{margin:6px 0 0;padding-left:20px}
+.fbk{position:fixed;left:18px;bottom:18px;z-index:30;background:light-dark(#13211B,#0b8a57);color:#fff;border:1px solid light-dark(transparent,#19c987);text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:15px}
 body.inpane .fbk,body.onreview .fbk,body.pres .fbk{display:none}
 body:has(.cbar) .fbk{bottom:96px}
 .rvq{margin:22px 0 0}.rvq>label.l{font-weight:600}
 .rvopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.rvopts label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:#fff}
+.rvopts label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--card);color:var(--ink)}
 .rvopts input{accent-color:#13A06B}
-.rvopts label:has(input:checked){border-color:#13A06B;background:#E9F8F1}
-.rvstars{display:flex;gap:4px;margin-top:6px}.rvstars label{font-size:34px;cursor:pointer;color:#D9D2C5;line-height:1}.rvstars input{position:absolute;opacity:0;width:1px;height:1px}
+.rvopts label:has(input:checked){border-color:#13A06B;background:var(--mint)}
+.rvstars{display:flex;gap:4px;margin-top:6px}.rvstars label{font-size:34px;cursor:pointer;color:light-dark(#D9D2C5,#7a8c82);line-height:1}.rvstars input{position:absolute;opacity:0;width:1px;height:1px}
 .rvstars label.on{color:#F5A524}
 .rvguide{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}@media(max-width:700px){.rvguide{grid-template-columns:1fr}}
 .rvguide ol{margin:6px 0 0;padding-left:20px;line-height:1.6}
 .gtabs{display:flex;gap:8px;margin-top:14px}
 .gsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
-.gstep{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
-.gstep .n{width:30px;height:30px;border-radius:50%;background:#13A06B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
-.gstep h4{margin:0 0 4px;font-size:17px}.gstep p{margin:0;font-size:14px;color:var(--soft,#5b6660);line-height:1.45}
+.gstep{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px}
+.gstep .n{width:30px;height:30px;border-radius:50%;background:#0b8a57;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
+.gstep h4{margin:0 0 4px;font-size:17px;color:var(--ink)}.gstep p{margin:0;font-size:14px;color:var(--mute);line-height:1.45}
 .grules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
-.grule{background:#F3FBF7;border:1px solid #CDEFE0;border-radius:18px;padding:14px 16px}.grule h4{margin:0 0 4px;font-size:16px}.grule p{margin:0;font-size:14px;line-height:1.45}
-.gok{display:flex;gap:10px;align-items:flex-start;background:#FFF8E6;border:1.5px solid #F2D58A;border-radius:16px;padding:14px 16px;margin-top:16px;cursor:pointer}
+.grule{background:var(--mint);color:var(--ink);border:1px solid light-dark(#CDEFE0,#1f5a42);border-radius:18px;padding:14px 16px}.grule h4{margin:0 0 4px;font-size:16px}.grule p{margin:0;font-size:14px;line-height:1.45}
+.gok{display:flex;gap:10px;align-items:flex-start;background:var(--sunl);color:var(--ink);border:1.5px solid light-dark(#F2D58A,#6b5520);border-radius:16px;padding:14px 16px;margin-top:16px;cursor:pointer}
 .gok input{margin-top:3px;width:20px;height:20px;accent-color:#13A06B;flex:none}
 #intro{position:fixed;inset:0;z-index:60;background:rgba(10,15,12,.55);display:none;place-items:center;padding:16px}
 #intro .md{width:min(720px,100%)}
@@ -126,7 +126,7 @@ footer a{color:#fff}
 <footer class="band">
   <div class="wrap">
     <div><div class="row"><span class="cu">CU</span><span class="wm" style="color:#fff">CREWUP</span></div><p style="margin:8px 0 0">Find. Match. Collaborate. Managed creative crews with escrow-protected payments.</p></div>
-    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 20:35</div>
+    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 21:00</div>
     
     <div class="small" style="color:#9fbfb0;max-width:520px">Test version for the GMBA final project. Accounts, projects and payments are simulated and saved only in this browser. Talent profiles and ratings are sample data; photos are free stock images from Pexels, not the real creatives. Please don’t enter real personal or bank details.</div>
   </div>
@@ -249,7 +249,7 @@ details.more{padding:0}details.more>summary{cursor:pointer;padding:18px 22px;fon
 .pres{height:100vh;display:flex;flex-direction:column;background:var(--bg)}.pbar{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap}.pbar b{font-family:var(--serif);font-size:22px}.pbar .sp{flex:1}
 .pp{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;min-height:0}.pp section{display:flex;flex-direction:column;min-height:0;border-radius:18px;overflow:hidden;border:2px solid var(--pri);background:var(--card)}.pp section:last-child{border-color:var(--sun)}
 .pp section{position:relative}.pfail{position:absolute;inset:44px 0 0;display:grid;place-content:center;text-align:center;padding:24px;background:var(--card)}.pfail p{color:var(--mute);max-width:360px;margin:8px auto 0}
-.plab{padding:8px 14px;font-weight:600;background:var(--mint)}.plab.t{background:#fff3cf}.pp iframe{flex:1;border:0;width:100%;min-height:0;background:var(--bg)}
+.plab{padding:8px 14px;font-weight:600;background:var(--mint)}.plab.t{background:var(--sunl)}.pp iframe{flex:1;border:0;width:100%;min-height:0;background:var(--bg)}
 @media(max-width:900px){.pp{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
 .jr{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.jr li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
 .jr li>i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--bg);border:2px solid var(--line);color:var(--mute)}
@@ -261,7 +261,7 @@ details.more{padding:0}details.more>summary{cursor:pointer;padding:18px 22px;fon
 .rpick{all:unset;box-sizing:border-box;cursor:pointer;position:relative;border:3px solid transparent;border-radius:12px;overflow:hidden;background:var(--bg);display:block}
 .rpick .pf,.rpick>div,.rpick img,.rpick svg{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .rpick[aria-pressed=true]{border-color:var(--pri)}.rpick:focus-visible{outline:3px solid var(--pri2)}
-.rpick .rn{position:absolute;left:6px;bottom:6px;background:rgba(255,255,255,.92);border-radius:8px;padding:2px 7px;font-size:12px;font-weight:600;color:var(--ink)}
+.rpick .rn{position:absolute;left:6px;bottom:6px;background:light-dark(rgba(255,255,255,.92),rgba(14,20,17,.85));border-radius:8px;padding:2px 7px;font-size:12px;font-weight:600;color:var(--ink)}
 .rpick[aria-pressed=true] .rn{background:var(--pri);color:#fff}
 .pairs{display:grid;gap:12px;margin-top:8px}.pr{border:1px solid var(--line);border-radius:14px;padding:10px 12px}.pr>b{margin-right:8px}
 .turn{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;color:var(--mute)}.turn.me{color:var(--co)}
@@ -302,7 +302,7 @@ details.more{padding:0}details.more>summary{cursor:pointer;padding:18px 22px;fon
 .fileb{position:relative;overflow:hidden}
 .fileb input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
 .sr{display:flex;gap:2px}
-.sr button{border:0;background:none;font-size:30px;width:42px;height:44px;color:var(--line);padding:0}
+.sr button{border:0;background:none;font-size:30px;width:42px;height:44px;color:light-dark(#d9d2c5,#7a8c82);padding:0}
 .sr button.on{color:var(--sun)}
 .empty{text-align:center;padding:40px 16px}
 </style>
@@ -744,7 +744,7 @@ function contract(p,r,tid){
  <details><summary>${r==='client'?'What the creative agrees to':'What the client agrees to'}</summary>${list(other)}</details>
  <p class="small" style="margin-top:8px">Disputes are handled by your CREWUP coordinator, and the payment stays in escrow until they are resolved. Sample contract for testing; a real one should be checked by a lawyer.</p>
  <button class="b gh sm" data-act="cpdf" data-p="${p.id}" style="margin-top:10px">⬇ ${mine?L('Download my signed agreement (PDF)','下載我的已簽署合約（PDF）'):L('Preview my agreement (PDF)','預覽我的合約（PDF）')}</button>
- ${mine?'':`<label class="l" for="sgname">${L('Signing as','簽署人')}</label><input class="in" id="sgname" readonly aria-readonly="true" style="background:#F3F1EC;font-weight:600;cursor:default" value="${esc(r==='client'?(me()?.name||''):(T(tid)?.n||''))}"><p class="small" style="margin-top:4px">${L('Filled in from your profile. To sign with another name, change it in your profile first.','自動帶入你檔案中的名稱。若要使用其他名稱簽名，請先修改檔案。')}</p>
+ ${mine?'':`<label class="l" for="sgname">${L('Signing as','簽署人')}</label><input class="in" id="sgname" readonly aria-readonly="true" style="background:light-dark(#F3F1EC,#222c26);font-weight:600;cursor:default" value="${esc(r==='client'?(me()?.name||''):(T(tid)?.n||''))}"><p class="small" style="margin-top:4px">${L('Filled in from your profile. To sign with another name, change it in your profile first.','自動帶入你檔案中的名稱。若要使用其他名稱簽名，請先修改檔案。')}</p>
  <label class="row" style="margin-top:10px;gap:10px;font-size:15px;flex-wrap:nowrap"><input type="checkbox" id="sgok" style="flex:none;width:22px;height:22px;accent-color:var(--pri)"> I have read and agree to these terms, including no payment outside CREWUP.</label>
  <button class="b" data-act="sign" data-p="${p.id}" style="margin-top:12px">Sign contract</button>`}</div>`}
 const groupOpen=p=>p.mode&&p.mode!=='remote'&&p.status==='work'&&!(p.day||{}).out&&(p.forceDay||today()>=dPlus(p.date,-1));
@@ -863,7 +863,7 @@ function clientPanel(p,crew){
  if(s==='pay'){const m=UI.pay[p.id]||p.pay.method||'card';
   return `${contract(p,'client')}<div class="card pn"><h3>Confirm & pay securely</h3><p class="m">Your crew is available. CREWUP holds your payment until the project and revisions are finished, and releases it to the crew once you approve the final work.</p>
   <div class="kv" style="margin-top:8px"><span>Total</span><b style="font-family:var(--num);font-weight:600;font-size:28px">${nt(p.amount)}</b></div>
-  ${p.payBy?`<p class="ask" style="margin:10px 0 0;background:var(--sun-l,#fff3cf)">⏱ ${L(`Please pay by <b>${clock(p.payBy)}</b> to keep your crew. After that the booking is released and nothing is charged.`,`請於 <b>${clock(p.payBy)}</b> 前付款以保留團隊檔期，逾期預約會釋出，不會扣款。`)} <button class="b gh sm" data-act="skippay" data-p="${p.id}" style="margin-left:6px">${L('Demo: skip 2 days','示範：跳過 2 天')}</button></p>`:''}
+  ${p.payBy?`<p class="ask" style="margin:10px 0 0;background:var(--sunl)">⏱ ${L(`Please pay by <b>${clock(p.payBy)}</b> to keep your crew. After that the booking is released and nothing is charged.`,`請於 <b>${clock(p.payBy)}</b> 前付款以保留團隊檔期，逾期預約會釋出，不會扣款。`)} <button class="b gh sm" data-act="skippay" data-p="${p.id}" style="margin-left:6px">${L('Demo: skip 2 days','示範：跳過 2 天')}</button></p>`:''}
   <h4 style="margin:16px 0 6px;font-size:15px">${L('Choose a payment method','選擇付款方式')}</h4>
   <div class="pm">${PAYM.map(([k,l])=>`<button data-act="paym" data-p="${p.id}" data-v="${k}" aria-pressed="${m===k}">${l}</button>`).join('')}</div>
   <label class="l" for="pa-tax">${L('Company tax ID (統一編號) for your invoice · optional','公司統一編號（開立發票用）· 選填')}</label><input class="in" id="pa-tax" data-p="${p.id}" inputmode="numeric" maxlength="8" value="${esc(UI.tax[p.id]??p.taxId??'')}" placeholder="${L('8 digits, leave empty for personal','8 碼，個人請留空')}">
@@ -895,7 +895,7 @@ function confirmCard(p,tid){const t=T(tid),rate=share(p,tid),md={onsite:'In pers
  <h4>Timeline</h4>${kv(p.mode==='remote'?'Start date':'Shoot date',fmtD(p.date)+', '+esc(p.time))}${kv('Location',`${p.venue?esc(p.venue)+', ':''}${esc(p.dist)}, ${esc(p.city)}`)}${kv('First draft due',fmtD(dueDraft(p)))}${kv('Revisions','2 free rounds, each within 3 days')}
  <h4>Payment</h4>${kv('Your rate',nt(rate))}${kv('CREWUP fee (10%)','− '+nt(rate*.1))}${kv('You receive',`<span style="font-family:var(--num);font-weight:600;font-size:24px">${nt(rate*.9)}</span>`)}<p class="small" style="margin-top:6px">The client pays CREWUP first. Your payout is released when the client approves the final work, or automatically 7 days after your final upload.</p>
  <details><summary>Your contract terms</summary><ul class="rl">${TERMS.talent(p).map(x=>`<li>${x}</li>`).join('')}</ul></details><details><summary>What the client agrees to</summary><ul class="rl">${TERMS.client(p).map(x=>`<li>${x}</li>`).join('')}</ul></details>
- <label class="l" for="sgname">${L('Signing as','簽署人')}</label><input class="in" id="sgname" readonly aria-readonly="true" style="background:#F3F1EC;font-weight:600;cursor:default" value="${esc(T(tid)?.n||'')}"><p class="small" style="margin-top:4px">${L('Filled in from your profile. To sign with another name, change it in your profile first.','自動帶入你檔案中的名稱。若要使用其他名稱簽名，請先修改檔案。')}</p>
+ <label class="l" for="sgname">${L('Signing as','簽署人')}</label><input class="in" id="sgname" readonly aria-readonly="true" style="background:light-dark(#F3F1EC,#222c26);font-weight:600;cursor:default" value="${esc(T(tid)?.n||'')}"><p class="small" style="margin-top:4px">${L('Filled in from your profile. To sign with another name, change it in your profile first.','自動帶入你檔案中的名稱。若要使用其他名稱簽名，請先修改檔案。')}</p>
  <label class="row" style="margin-top:10px;gap:10px;font-size:15px;flex-wrap:nowrap"><input type="checkbox" id="sgok" style="flex:none;width:22px;height:22px;accent-color:var(--pri)"> I agree to the scope, timeline, payment and contract terms, including no payment outside CREWUP.</label>
  ${wal(tid).accts.length?`<p class="pill" style="margin-top:12px;display:block;border-radius:12px;padding:10px 14px">💳 ${L('Payout to','撥款至')} <b>${esc(acLabel(wal(tid).accts.find(x=>x.def)||wal(tid).accts[0]))}</b> · ${L('saved in your profile','已儲存在你的檔案')}</p>`:'<p class="pill co" style="margin-top:12px;display:block;border-radius:12px;padding:10px 14px">No payout bank account yet. You can confirm now, but add one in <a href="#earnings">Earnings</a> before your payout.</p>'}
  <button class="b" data-act="confirmcol" data-p="${p.id}" style="width:100%;margin-top:12px">Confirm collaboration</button></div>`}
@@ -960,7 +960,7 @@ function vEarnings(){const u=me();if(!u)return needLogin('Log in to see your ear
   ...w.wd.map(x=>({t:x.t,html:`<div class="li"><span style="flex:1"><b>Withdrawal to ${esc(x.to)}</b><br><span class="small">${clock(x.t)} · ${tz(x.status==='done'?'✓ Completed':'Processing · arrives in 1–3 business days')}</span></span><b>− ${nt(x.amt)}</b></div>`}))].sort((a,b)=>b.t-a.t);
  return `<section class="band"><div class="wrap"><div class="sh"><div><span class="pill">For creatives</span><h2>Earnings & withdrawals</h2><p class="m">Your CREWUP balance and transfers to your bank. <b>Demo:</b> no real money moves and no real bank is connected.</p></div></div>
  <div class="prof"><div>
-  <div class="card"><div class="tst tst3"><div><b>${nt(b.pend)}</b><span>Pending · in escrow</span></div><div style="background:var(--pri);color:#fff"><b style="color:#fff">${nt(b.avail)}</b><span style="color:#eafff4">Available to withdraw</span></div><div><b>${nt(b.out)}</b><span>Withdrawn</span></div></div>
+  <div class="card"><div class="tst tst3"><div><b>${nt(b.pend)}</b><span>Pending · in escrow</span></div><div style="background:var(--pri);color:#fff"><b style="color:#fff">${nt(b.avail)}</b><span style="color:#fff">Available to withdraw</span></div><div><b>${nt(b.out)}</b><span>Withdrawn</span></div></div>
   <h3 style="font-size:26px;margin-top:18px">Withdraw to your bank</h3>
   ${!w.accts.length?`<p class="m">Add a bank account first (see “Your bank accounts”).</p>`:b.avail<=0?`<p class="m">Nothing to withdraw yet. Money becomes available when a client approves your final work, or 7 days after your final upload.</p>`:
    c?`<div class="va"><b>Confirm withdrawal</b><div class="kv"><span>Amount</span><b>${nt(c.amt)}</b></div><div class="kv"><span>To</span><b>${esc(c.to)}</b></div><div class="kv"><span>Arrives</span><b>${c.intl?tz('3–5 business days · fee NT$300 (demo)'):'1–3 business days'}</b></div><p class="small">In the real product a one-time code is sent to your phone before money leaves CREWUP.</p><div class="row" style="margin-top:10px"><button class="b" data-act="wdok">Confirm withdrawal</button><button class="b gh" data-act="wdno">Cancel</button></div></div>`:

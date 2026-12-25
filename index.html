@@ -43,9 +43,22 @@ label.l{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
 @media(max-width:560px){.g2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .req{color:#c2532b;font-weight:700}.tferr{background:#fff2ec;border:1.5px solid #e9a588;border-radius:14px;padding:12px 16px;margin:12px 0;color:#8a3415}.tferr ul{margin:6px 0 0;padding-left:20px}
+.fbk{position:fixed;left:18px;bottom:18px;z-index:30;background:var(--ink,#13211B);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:15px}
+body.inpane .fbk,body.onreview .fbk,body.pres .fbk{display:none}
+body:has(.cbar) .fbk{bottom:96px}
+.rvq{margin:22px 0 0}.rvq>label.l{font-weight:600}
+.rvopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rvopts label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:#fff}
+.rvopts input{accent-color:#13A06B}
+.rvopts label:has(input:checked){border-color:#13A06B;background:#E9F8F1}
+.rvstars{display:flex;gap:4px;margin-top:6px}.rvstars label{font-size:34px;cursor:pointer;color:#D9D2C5;line-height:1}.rvstars input{position:absolute;opacity:0;width:1px;height:1px}
+.rvstars label.on{color:#F5A524}
+.rvguide{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}@media(max-width:700px){.rvguide{grid-template-columns:1fr}}
+.rvguide ol{margin:6px 0 0;padding-left:20px;line-height:1.6}
 </style>
 </head>
 <body>
+<form name="review" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="role"><input name="tried"><input name="rating"><textarea name="liked"></textarea><textarea name="concerns"></textarea><input name="would_use"><input name="fee"><textarea name="comments"></textarea><input name="name"><input name="quote_ok"><input name="lang"></form>
 
 <style>
 header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -100,11 +113,12 @@ footer a{color:#fff}
 <footer class="band">
   <div class="wrap">
     <div><div class="row"><span class="cu">CU</span><span class="wm" style="color:#fff">CREWUP</span></div><p style="margin:8px 0 0">Find. Match. Collaborate. Managed creative crews with escrow-protected payments.</p></div>
-    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 13:40</div>
+    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 18:00</div>
     
     <div class="small" style="color:#9fbfb0;max-width:520px">Test version for the GMBA final project. Accounts, projects and payments are simulated and saved only in this browser. Talent profiles and ratings are sample data; photos are free stock images from Pexels, not the real creatives. Please don’t enter real personal or bank details.</div>
   </div>
 </footer>
+<a class="fbk" href="#review" id="fbk">★ Give feedback</a>
 
 <div class="toast" id="toast" role="status"></div>
 <div class="ov" id="ov"><div class="md" id="md" role="dialog" aria-modal="true" aria-label="Account"></div></div>
@@ -955,6 +969,45 @@ function payoutCard(t){const a=wal(t.id).accts,d=a.find(x=>x.def)||a[0];
  ${d?`<div class="kv" style="margin-top:8px"><span>🏦 ${esc(acLabel(d))}</span><b class="pill" style="font-size:12px">${L('Default','預設')}</b></div><p class="small" style="margin:6px 0 0">${L('Saved to your profile and used for every project’s payout, so you never re-enter it.','已儲存在你的檔案中，每個專案的撥款都會使用，不需重新填寫。')}${a.length>1?' '+L(`+${a.length-1} more account(s)`,`另有 ${a.length-1} 個帳戶`):''}</p>`:`<p class="m" style="margin:8px 0 0">${L('Add it once and it’s saved to your profile for every project.','新增一次，所有專案都會使用。')}</p>`}</div>`}
 const MINPF=3,EXPS=['Less than 1 year','1–2 years','3–5 years','More than 5 years'];
 function setupGate(){return `<section class="band"><div class="wrap"><div class="card" style="max-width:620px;margin:0 auto;text-align:center"><h3 style="font-size:34px">${L('Finish your talent profile first','請先完成創作者檔案')}</h3><p class="m">${L('Add your name, skills, rate, location, experience, bio and at least 3 portfolio images. Then clients can find you and you can receive projects.','填寫名稱、技能、費用、地點、經驗、自我介紹，以及至少 3 張作品。之後客戶就能找到你，你也能接案。')}</p><a class="b" href="#profile">${L('Set up my talent profile →','建立我的創作者檔案 →')}</a></div></div></section>`}
+
+function vReview(){
+ const F=UI.rv||(UI.rv={role:'',tried:'',rating:0,liked:'',concerns:'',use:'',fee:'',comments:'',name:'',quote:false});
+ if(UI.rvDone)return `<section class="band"><div class="wrap"><div class="card" style="max-width:640px;margin:0 auto;text-align:center"><h3 style="font-size:36px">${L('Thank you! 🙏','謝謝你！🙏')}</h3><p class="m">${L('Your review was sent to the CREWUP team. It helps us decide what to build next.','你的回饋已送給 CREWUP 團隊，這能幫助我們決定下一步。')}</p><div class="row" style="justify-content:center;margin-top:14px"><a class="b gh" href="#home">${L('Back to CREWUP','回到 CREWUP')}</a></div></div></div></section>`;
+ const opt=(name,val,list)=>`<div class="rvopts">${list.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}" ${val===v?'checked':''}> ${l}</label>`).join('')}</div>`;
+ const stars=[1,2,3,4,5].map(n=>`<label class="${F.rating>=n?'on':''}" title="${n}"><input type="radio" name="rv-rate" value="${n}" ${F.rating===n?'checked':''}>★</label>`).join('');
+ return `<section class="band"><div class="wrap" style="max-width:860px">
+ <span class="pill">${L('Real user test · about 5 minutes','真實使用者測試 · 約 5 分鐘')}</span>
+ <h2 style="margin-top:10px">${L('Try CREWUP, then tell us honestly','試用 CREWUP，然後誠實告訴我們')}</h2>
+ <p class="m">${L('We are a GMBA student team testing this idea. Everything is a demo: no real money, and please don’t enter real bank or card details.','我們是 GMBA 學生團隊，正在測試這個點子。一切都是示範：沒有真實金流，請勿輸入真實銀行或信用卡資料。')}</p>
+ <div class="rvguide">
+  <div class="card"><h3>${L('🎨 If you are a creative','🎨 如果你是創作者')}</h3><ol><li>${L('Sign up → choose “I want to work as a creative”','註冊 → 選擇「我想以創作者身分接案」')}</li><li>${L('Fill in your profile + 3 portfolio images','填寫檔案＋3 張作品')}</li><li>${L('My projects → “Receive a sample inquiry”','我的專案 →「接收範例詢問」')}</li><li>${L('Confirm, upload work, get paid','確認、上傳作品、收款')}</li></ol><a class="b sm" href="#profile" style="margin-top:10px">${L('Start as a creative','以創作者開始')}</a></div>
+  <div class="card"><h3>${L('🏪 If you are a business','🏪 如果你是店家')}</h3><ol><li>${L('Explore talent → open a profile','探索創作者 → 打開檔案')}</li><li>${L('Hire → fill in the brief','雇用 → 填寫需求')}</li><li>${L('Follow the project: pay, review, approve','跟進專案：付款、審核、確認')}</li><li>${L('Come back here and leave a review','回到這裡留下回饋')}</li></ol><a class="b sm" href="#explore" style="margin-top:10px">${L('Start as a business','以店家開始')}</a></div>
+ </div>
+ <div class="card" style="margin-top:22px" id="rvform">
+  <h3>${L('Your review','你的回饋')}</h3>
+  <div class="rvq"><label class="l">${L('I am a… *','我是… *')}</label>${opt('rv-role',F.role,[['Photographer',L('Photographer','攝影師')],['Video editor',L('Video editor','影片剪輯師')],['Graphic designer',L('Graphic designer','平面設計師')],['Business owner',L('Business owner','店家／老闆')],['Other',L('Other','其他')]])}</div>
+  <div class="rvq"><label class="l">${L('Which side did you try?','你試用了哪一邊？')}</label>${opt('rv-tried',F.tried,[['Creative',L('Creative side','創作者端')],['Client',L('Client side','客戶端')],['Both',L('Both','兩邊都有')],['Only looked',L('Just looked around','只是看看')]])}</div>
+  <div class="rvq"><label class="l">${L('Overall, how useful is CREWUP? *','整體來說，CREWUP 有多實用？ *')}</label><div class="rvstars">${stars}</div></div>
+  <div class="rvq"><label class="l" for="rv-liked">${L('What did you like?','你喜歡哪些地方？')}</label><textarea class="in" id="rv-liked" rows="3">${esc(F.liked)}</textarea></div>
+  <div class="rvq"><label class="l" for="rv-concerns">${L('What worries you or felt confusing? (e.g. can you trust the other side?)','有什麼讓你擔心或困惑？（例如：能信任對方嗎？）')}</label><textarea class="in" id="rv-concerns" rows="3">${esc(F.concerns)}</textarea></div>
+  <div class="rvq"><label class="l">${L('Would you use CREWUP if it launched?','如果正式上線，你會使用嗎？')}</label>${opt('rv-use',F.use,[['Yes',L('Yes','會')],['Maybe',L('Maybe','也許')],['No',L('No','不會')]])}</div>
+  <div class="rvq"><label class="l">${L('CREWUP keeps a 10% fee per project. This feels…','CREWUP 每個專案收取 10% 費用，你覺得…')}</label>${opt('rv-fee',F.fee,[['Fair',L('Fair','合理')],['Too high',L('Too high','太高')],['Too low',L('Too low','太低')],['Not sure',L('Not sure','不確定')]])}</div>
+  <div class="rvq"><label class="l" for="rv-comments">${L('Anything else we should improve?','還有什麼需要改進的嗎？')}</label><textarea class="in" id="rv-comments" rows="2">${esc(F.comments)}</textarea></div>
+  <div class="rvq"><label class="l" for="rv-name">${L('Name or initials (optional)','名字或縮寫（選填）')}</label><input class="in" id="rv-name" value="${esc(F.name)}" placeholder="${L('e.g. S.C., photographer, Taichung','例如：S.C.，攝影師，台中')}"></div>
+  <label class="row" style="margin-top:14px;gap:10px;align-items:flex-start"><input type="checkbox" id="rv-quote" ${F.quote?'checked':''} style="margin-top:4px;accent-color:#13A06B"> <span>${L('You may quote my answers (with my initials) in the team’s class presentation.','你們可以在課堂簡報中引用我的回答（以縮寫標示）。')}</span></label>
+  <p class="small" style="margin-top:10px">${L('We only use your answers for this class project. Please don’t include phone numbers, addresses or bank details.','你的回答只用於本課堂專案，請勿填寫電話、地址或銀行資料。')}</p>
+  <button class="b" data-act="sendreview" style="margin-top:14px;width:100%">${L('Send review','送出回饋')}</button>
+ </div></div></section>`}
+function readRV(){const F=UI.rv;if(!F)return;const r=n=>document.querySelector(`input[name="${n}"]:checked`)?.value||'';const g=id=>document.getElementById(id);
+ F.role=r('rv-role')||F.role;F.tried=r('rv-tried')||F.tried;F.use=r('rv-use')||F.use;F.fee=r('rv-fee')||F.fee;F.rating=+(r('rv-rate')||F.rating);
+ if(g('rv-liked'))F.liked=g('rv-liked').value;if(g('rv-concerns'))F.concerns=g('rv-concerns').value;if(g('rv-comments'))F.comments=g('rv-comments').value;if(g('rv-name'))F.name=g('rv-name').value;if(g('rv-quote'))F.quote=g('rv-quote').checked}
+async function sendReview(btn){readRV();const F=UI.rv;
+ if(!F.role){toast(L('Please choose who you are','請選擇你的身分'));return}
+ if(!F.rating){toast(L('Please give a star rating','請給星等評分'));return}
+ btn.disabled=true;btn.textContent=L('Sending…','傳送中…');
+ const body=new URLSearchParams({'form-name':'review','bot-field':'',role:F.role,tried:F.tried,rating:String(F.rating),liked:F.liked,concerns:F.concerns,would_use:F.use,fee:F.fee,comments:F.comments,name:F.name,quote_ok:F.quote?'yes':'no',lang:LANG}).toString();
+ try{const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});if(!res.ok)throw new Error(res.status);UI.rvDone=true;UI.rv=null;render()}
+ catch(e){btn.disabled=false;btn.textContent=L('Send review','送出回饋');toast(L('Could not send. Please open crewup-demo.netlify.app and try again.','無法送出，請開啟 crewup-demo.netlify.app 再試一次。'))}}
 function vProfile(){
  const u=me();if(!u)return needLogin('Log in or create an account to see your profile.');
  const t=u.talentId?T(u.talentId):null;
@@ -1118,7 +1171,7 @@ function deliver(p,tid,files,note,sim,exId){
 
 
 /* ---------- render ---------- */
-const views={home:vHome,how:vHome,explore:vExplore,saved:vSaved,crew:vCrew,projects:vProjects,profile:vProfile,earnings:vEarnings};
+const views={review:vReview,home:vHome,how:vHome,explore:vExplore,saved:vSaved,crew:vCrew,projects:vProjects,profile:vProfile,earnings:vEarnings};
 let lastView='';
 function render(keep){
  const h=LH.hash.slice(1)||'home',[v,...r]=h.split('-'),id=r.join('-');
@@ -1131,7 +1184,7 @@ function render(keep){
  if(DB.crew.length&&(v==='explore'||v==='talent'||v==='saved'||v==='home')){const tot=DB.crew.reduce((s,i)=>s+(T(i)?.p||0),0);document.body.insertAdjacentHTML('beforeend',`<div class="cbar"><div style="flex:1"><b>Your crew · ${DB.crew.length} creative${DB.crew.length>1?'s':''}</b><div style="font-size:14px;opacity:.75">${esc(names(DB.crew))} · est. ${nt(tot)}</div></div><a class="b sm" href="#crew">Continue to brief →</a></div>`);$('#main').style.paddingBottom='90px'}else $('#main').style.paddingBottom='';
  if(keep||h===lastView)scrollTo(0,y);else if(v==='how')setTimeout(()=>$('#how-sec')?.scrollIntoView(),30);else scrollTo(0,0);
  if(LH.hash==='#profile'&&UI.scrollBecome){UI.scrollBecome=false;setTimeout(()=>$('#become')?.scrollIntoView(),30)}
- lastView=h;
+ lastView=h;document.body.classList.toggle('onreview',v==='review');
  i18n(document.body);
  if(aid){const e=document.getElementById(aid);if(e&&e!==document.activeElement){e.focus({preventScroll:true});if(sel&&e.setSelectionRange)try{e.setSelectionRange(...sel)}catch(x){}}}
  const m=$('#msgs');if(m&&(atBottom||!keep))m.scrollTop=m.scrollHeight;
@@ -1139,6 +1192,7 @@ function render(keep){
 addEventListener('hashchange',()=>{if(!PANE&&LH.hash==='#present')return location.reload();const h=LH.hash||'#home';if(UI.stack.at(-2)===h)UI.stack.pop();else if(UI.stack.at(-1)!==h)UI.stack.push(h);if(!PRES)render()});
 
 /* ---------- events ---------- */
+document.addEventListener('change',e=>{if(e.target.name==='rv-rate'){readRV();render(true)}});
 document.documentElement.lang=LANG==='zh'?'zh-Hant-TW':'en';
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,pid=b.dataset.p,p=pid&&P(pid);
@@ -1168,7 +1222,7 @@ document.addEventListener('click',async e=>{
  else if(a==='how'){UI.how=b.dataset.v;render(true)}
  else if(a==='faq'){UI.faq=b.dataset.v;render(true)}
  else if(a==='demoinq'){const u=me();if(!u?.talentId){toast('Set up your talent profile first');LH.hash='profile';return}demoInquiry(u.talentId)}
- else if(a==='acadd'){const tid=me()?.talentId;if(!tid)return;const bank=$('#pa-bank').value,holder=$('#pa-holder').value.trim(),l4=$('#pa-last4').value.trim(),nm=x=>x.toLowerCase().replace(/\s+/g,'');
+ else if(a==='sendreview'){sendReview(b)}else if(a==='acadd'){const tid=me()?.talentId;if(!tid)return;const bank=$('#pa-bank').value,holder=$('#pa-holder').value.trim(),l4=$('#pa-last4').value.trim(),nm=x=>x.toLowerCase().replace(/\s+/g,'');
   if(!/^\d{4}$/.test(l4)){toast('Enter exactly the last 4 digits');$('#pa-last4').focus();return}
   if(nm(holder)!==nm(T(tid).n)&&nm(holder)!==nm(me().name)){toast('The account must be in your own name ('+T(tid).n+')');return}
   let bk=bank,intl=false;if(bank===INTL){const co=$('#pa-country').value.trim(),bn=$('#pa-bname').value.trim(),sw=$('#pa-swift').value.trim().toUpperCase();if(!co||!bn){toast('Enter the country and bank name');return}if(!/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(sw)){toast('Enter a valid SWIFT / BIC code (8 or 11 characters)');$('#pa-swift').focus();return}bk=bn+' · '+co+' · '+sw;intl=true}

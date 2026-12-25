@@ -126,7 +126,7 @@ footer a{color:#fff}
 <footer class="band">
   <div class="wrap">
     <div><div class="row"><span class="cu">CU</span><span class="wm" style="color:#fff">CREWUP</span></div><p style="margin:8px 0 0">Find. Match. Collaborate. Managed creative crews with escrow-protected payments.</p></div>
-    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 19:40</div>
+    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 20:05</div>
     
     <div class="small" style="color:#9fbfb0;max-width:520px">Test version for the GMBA final project. Accounts, projects and payments are simulated and saved only in this browser. Talent profiles and ratings are sample data; photos are free stock images from Pexels, not the real creatives. Please don’t enter real personal or bank details.</div>
   </div>
@@ -1038,7 +1038,10 @@ function makePDF(blocks){
   else if(b.t==='kv'){const lines=wrap(b.v,10,TW-150);need(lines.length*14+4);text(b.k,M,y-10,10,true);lines.forEach((l,i)=>text(l,M+150,y-10-i*14,10));y-=lines.length*14+4}
   else if(b.t==='li'){const lines=wrap(b.text,10,TW-16);need(lines.length*14+4);text('-',M+2,y-10,10,true,'0.07 0.63 0.42');lines.forEach((l,i)=>text(l,M+16,y-10-i*14,10));y-=lines.length*14+4}
   else if(b.t==='p'){const sz=b.size||10,lines=wrap(b.text,sz,TW);need(lines.length*(sz+4)+4);lines.forEach((l,i)=>text(l,M,y-sz-i*(sz+4),sz,b.bold,b.col));y-=lines.length*(sz+4)+6}
-  else if(b.t==='sig'){need(58);ops.push(`0.97 0.96 0.93 rg ${M} ${y-50} ${TW} 50 re f`);text(b.role,M+10,y-14,9,true,'0.35 0.4 0.37');text(b.name||'(not signed yet)',M+10,y-32,b.name?14:11,!!b.name,b.name?'0.06 0.24 0.18':'0.6 0.55 0.5');text(b.when||'',M+260,y-32,9,false,'0.35 0.4 0.37');y-=58}
+  else if(b.t==='sigs'){need(118);const cw=(TW-20)/2;b.list.forEach((g,k)=>{const x=M+k*(cw+20);text(g.role,x,y-12,9,true,'0.35 0.4 0.37');
+   text('(',x,y-58,30,false,'0.2 0.25 0.22');text(')',x+cw-12,y-58,30,false,'0.2 0.25 0.22');ops.push(`0.55 0.6 0.57 RG 0.6 w ${(x+16).toFixed(1)} ${(y-58).toFixed(1)} m ${(x+cw-18).toFixed(1)} ${(y-58).toFixed(1)} l S`);
+   if(g.name)text(g.name,x+22,y-52,14,true,'0.06 0.24 0.18');else text('signature',x+cw/2-22,y-52,9,false,'0.7 0.7 0.68');
+   text('Name: '+(g.name||'..............................'),x,y-80,9,false,'0.2 0.25 0.22');text('Date: '+(g.when||'..............................'),x,y-94,9,false,'0.2 0.25 0.22')});y-=112}
   else if(b.t==='sp')y-=b.h||8}
  pages.push(ops);
  const objs=[],add=o=>(objs.push(o),objs.length);
@@ -1071,8 +1074,7 @@ function contractBlocks(p,role,tid,sample){
   {t:'h',text:'5. CREWUP agrees to'},...(isC?['Assign a vetted creative who has signed their own agreement with CREWUP.','Hold your payment in escrow and release it only after you approve, or 7 days after the final upload without a response.','Act as your single contact: all messages, files and changes go through CREWUP.','Help resolve problems: a replacement creative, a revision or a partial refund.']:['Send you only clients who have signed their own agreement and paid into escrow before work starts.','Pay your payout after the client approves, or automatically 7 days after your final upload without a response.','Act as your single contact: all messages, files and changes go through CREWUP.','Protect you from late payment, unpaid work and scope changes without a new quote.']).map(x=>({t:'li',text:x})),
   {t:'h',text:'6. Disputes'},{t:'p',text:'If there is a problem, CREWUP reviews the brief, the chat and the files. The payment stays in escrow until it is resolved by a replacement, a revision or a partial refund.'},
   {t:'h',text:'7. Signatures'},{t:'p',text:'Signed electronically on CREWUP by typing the full name and agreeing to the terms above. This signature is kept by CREWUP only.',size:9,col:'0.35 0.4 0.37'},
-  {t:'sig',role:isC?'CLIENT':'CREATIVE',name:sig?S(sig.name):'',when:sig?'Signed '+when(sig.t):''},
-  {t:'sig',role:'CREWUP',name:sig?'CREWUP coordinator':'',when:sig?'Accepted '+when(sig.t):''},
+  {t:'sigs',list:[{role:isC?'CLIENT':'CREATIVE',name:sig?S(sig.name):'',when:sig?when(sig.t):''},{role:'CREWUP',name:sig?'CREWUP coordinator':'',when:sig?when(sig.t):''}]},
   {t:'sp',h:6},{t:'p',text:'This is a test version made for a GMBA class project. No real money moves. A real contract should be reviewed by a lawyer before use.',size:8,col:'0.45 0.5 0.47'}]}
 function samplePrj(){return {num:'SAMPLE',team:[null],type:'Food & menu photos',date:dPlus(today(),14),time:'',mode:'onsite',venue:'',dist:'[district]',city:'[city]',brief:'',amount:6500,priv:false,tsign:{}}}
 function downloadContract(p,role,tid,sample){

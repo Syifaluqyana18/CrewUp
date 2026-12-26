@@ -141,7 +141,7 @@ footer a{color:#fff}
 <footer class="band">
   <div class="wrap">
     <div><div class="row"><span class="cu">CU</span><span class="wm" style="color:#fff">CREWUP</span></div><p style="margin:8px 0 0">Find. Match. Collaborate. Managed creative crews with escrow-protected payments.</p></div>
-    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 25 Dec 2026, 22:00</div>
+    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 26 Dec 2026, 13:00</div>
     
     <div class="small" style="color:#9fbfb0;max-width:520px">Test version for the GMBA final project. Accounts, projects and payments are simulated and saved only in this browser. Talent profiles and ratings are sample data; photos are free stock images from Pexels, not the real creatives. Please don’t enter real personal or bank details.</div>
   </div>
@@ -1609,7 +1609,7 @@ function presView(){document.title='CREWUP · Presentation mode';[...document.bo
  $('#ps-reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.arm){clearTimeout(window.__arm);delete b.dataset.arm;b.textContent=tz('Reset demo');presSetup(true,null,true);toast(tz('Fresh demo: start by creating accounts on both screens'))}else{b.dataset.arm=1;b.textContent=tz('Click again to reset');window.__arm=setTimeout(()=>{delete b.dataset.arm;b.textContent=tz('Reset demo')},4000)}};
  $('#ps-exit').onclick=e=>{e.preventDefault();location.href=location.pathname+'#home'};
  if(!DB.presT)presSetup(false,null,true);else{presFrames();presLab()}}
-const start=d=>{if(PRES){presView();return}setTimeout(()=>{let seen=false;try{seen=localStorage.getItem('crewup-intro-seen')==='1'}catch(e){}if(!PANE&&!seen&&!/^#(review|guide)/.test(LH.hash||''))introOpen(0)},400);if(hotWas&&d&&d.db&&d.db.v===3)DB=usePane(d.db);if(!storeOk)toast('This browser blocks storage, so test data resets on refresh.');render()};
+const start=d=>{if(PRES){presView();return}setTimeout(()=>{let seen=false;try{seen=localStorage.getItem('crewup-intro-seen')==='1'}catch(e){}if(!PANE&&(!seen||/[?&]intro\b/.test(location.search))&&!/^#(review|guide)/.test(LH.hash||''))introOpen(0)},400);if(hotWas&&d&&d.db&&d.db.v===3)DB=usePane(d.db);if(!storeOk)toast('This browser blocks storage, so test data resets on refresh.');render()};
 function reloadDB(){try{const s=localStorage.getItem(KEY);if(s){const d=JSON.parse(s);if(d&&d.v===3){DB=usePane(d);return}}}catch(e){}DB=usePane(DB)}
 function paneSetup(fresh,tid){tid=tid||DB.presT||'sarah';if(fresh){const ow=DB.wallet;DB=usePane(seed());keepAccts(ow)}DB.presT=tid;let c=DB.users.find(u=>u.id==='u-pres');if(!c){c={id:'u-pres',name:'Kafe Senja',email:'',created:Date.now()};DB.users.push(c)}
  let t=DB.users.find(u=>u.talentId===tid);if(!t){t={id:uid('u'),name:T(tid).n,email:'',talentId:tid,created:Date.now()};DB.users.push(t)}

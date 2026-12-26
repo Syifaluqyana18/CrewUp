@@ -86,7 +86,7 @@ body.inpane #intro,body.pres #intro{display:none!important}
 </style>
 </head>
 <body>
-<form name="review" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="role"><input name="tried"><input name="rating"><textarea name="liked"></textarea><textarea name="concerns"></textarea><input name="would_use"><input name="fee"><textarea name="comments"></textarea><input name="name"><input name="quote_ok"><input name="lang"></form>
+<form name="review" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><textarea name="message"></textarea><input name="role"><input name="tried"><input name="rating"><textarea name="liked"></textarea><textarea name="concerns"></textarea><input name="would_use"><input name="fee"><textarea name="comments"></textarea><input name="name"><input name="quote_ok"><input name="lang"></form>
 
 <style>
 header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -141,7 +141,7 @@ footer a{color:#fff}
 <footer class="band">
   <div class="wrap">
     <div><div class="row"><span class="cu">CU</span><span class="wm" style="color:#fff">CREWUP</span></div><p style="margin:8px 0 0">Find. Match. Collaborate. Managed creative crews with escrow-protected payments.</p></div>
-    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 26 Dec 2026, 13:00</div>
+    <div class="small" style="color:#9fe0c0;margin-bottom:6px">Version: 26 Dec 2026, 14:45</div>
     
     <div class="small" style="color:#9fbfb0;max-width:520px">Test version for the GMBA final project. Accounts, projects and payments are simulated and saved only in this browser. Talent profiles and ratings are sample data; photos are free stock images from Pexels, not the real creatives. Please don’t enter real personal or bank details.</div>
   </div>
@@ -1151,7 +1151,8 @@ async function sendReview(btn){readRV();const F=UI.rv;
  if(!F.role){toast(L('Please choose who you are','請選擇你的身分'));return}
  if(!F.rating){toast(L('Please give a star rating','請給星等評分'));return}
  btn.disabled=true;btn.textContent=L('Sending…','傳送中…');
- const body=new URLSearchParams({'form-name':'review','bot-field':'',role:F.role,tried:F.tried,rating:String(F.rating),liked:F.liked,concerns:F.concerns,would_use:F.use,fee:F.fee,comments:F.comments,name:F.name,quote_ok:F.quote?'yes':'no',lang:LANG}).toString();
+ const msg=[F.liked&&('Liked: '+F.liked),F.concerns&&('Concern: '+F.concerns),F.comments&&('Suggestion: '+F.comments)].filter(Boolean).join(' | ')||'(no comment)';
+ const body=new URLSearchParams({'form-name':'review','bot-field':'',message:msg,role:F.role,tried:F.tried,rating:String(F.rating),liked:F.liked,concerns:F.concerns,would_use:F.use,fee:F.fee,comments:F.comments,name:F.name,quote_ok:F.quote?'yes':'no',lang:LANG}).toString();
  try{const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});if(!res.ok)throw new Error(res.status);UI.rvDone=true;UI.rv=null;render()}
  catch(e){btn.disabled=false;btn.textContent=L('Send review','送出回饋');toast(L('Could not send. Please open crewup-demo.netlify.app and try again.','無法送出，請開啟 crewup-demo.netlify.app 再試一次。'))}}
 function vProfile(){
